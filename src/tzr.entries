@@ -1,0 +1,46 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0x4010   # INIT
+0x5EE7   # la interrupcion de la carrera: va a FDA0h en 4050h
+0x550D   # otra interrupcion: va a FDA0h en 4069h
+0x559A   # otra interrupcion: va a FDA0h en 4082h
+0x60CC   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x618B   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x61D9   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x6244   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x649D   # se mete en la pila antes de un jp (hl): es la vuelta
+0x64AF   # se mete en la pila antes de un jp (hl): es la vuelta
+0x65CA   # se mete en la pila antes de un jp (hl): es la vuelta
+0x65EB   # se mete en la pila antes de un jp (hl): es la vuelta
+0x6640   # se mete en la pila antes de un jp (hl): es la vuelta
+0x6651   # se mete en la pila antes de un jp (hl): es la vuelta
+0x752B   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x75FD   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x764D   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x7698   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x7A7A   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x7B58   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x7BA9   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x7BFA   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x7E51   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x7F3B   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x7F8E   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x7FE5   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x8675   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x873D   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x878D   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x87D2   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x8BE4   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x8CB6   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x8D08   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x8D52   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x8F92   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x906E   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x90C2   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x9111   # se pasa por HL o DE: la llama un jp (hl) de 645Ah, 6567h o 6594h
+0x64D1   # se mete en la pila antes de un jp (hl): es la vuelta
+0x64E0   # se mete en la pila antes de un jp (hl): es la vuelta
+0x6F1E   # al acabar un borde, el otro: la direccion se mete en la pila en 6EBEh
+0x77B6   # lo mismo: se mete en la pila en 7752h
+0x7D32   # lo mismo: en 7CCFh
+0x88F0   # lo mismo: en 8884h
+0x8E82   # lo mismo: en 8E19h

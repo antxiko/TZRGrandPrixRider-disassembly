@@ -1,0 +1,99 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TZR Grand Prix Rider - desensamblado comentado</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+td audio{min-width:270px}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaAAAACACAIAAADCjyqMAAAIEklEQVR4nO3dv45UNxTH8bthJAoKCrQPgEQRpLwBHX2aCF4FJQUVRSJ4FFCa9PsUkUiBxAMgCgqKSKCk8Grl4LnO8bWPfXz8/RToambH438a/8aeGS42Y548/Ti6Cqa9eX3v7O30W95q/bbX3tV8N7oCAKDlNLoC57H+pCRZg35LrdlvodX+2lWKBAfALaMJLvC6P1KqdB2m34I1+y20OvxLjiPBAXDLdIJbeeWpQb8d46/fyHEkOABumU5wPvZE6q25l1SPfgtWznEkOABumU5wAOrF2W21HEeCA+AWCQ5Ywpo5jgQHwC0SHLCQ1XIcCQ6AW+YS3MP7d89eI98b9Nse+i31/NmXbdtevDx9c+0PCQ6AW+Zett++/3T2GvneoN/20G97wh5cyG5e9+NIcADcMpfgYtrrSavvHlpb96zVp8aM3w8d1f/H+sr3uSoJDoBb5hJcOMkKJzt6wr5D21Mz7Trn9em3PuLTvXqjTlF7jkX9fPZ6rkqCA+CWuRdp7XWjTzbsb/b1Nk0QPsw1n/3lOBIcALfmfnk+QO9zT6t9iqqV9NNYPcdl9vkwe/21keAAuLVcgtM7NVvnm4yt9Nl3G3WK2mc+zF5/bSQ4AG4tl+BggdczU1hDggPgFgkOXZHd0BMJDoBbJDh0QnZDfyQ4AG5djK5Ab48/fN627eryzs11vbi0cI2YRp9LSMZl9vkwe/21keAAuLXcHtyjV7e3bbuKruvFpV01KdGL6323y2jf7VW/Z5eMy+zzYfb6ayPBAXBruQSHPsaemXr6RTPUIMEBcItT1AY8nTrVG3VmGpSOxezzYfb6ayPBAXCL7Qk0M1d2wwpIcAAAAAAAI/5zivrnTz9WFvfD7398c0t9mfny8yTPLikzLae+JqEE7f5ZofzSnsyPnXysZ2y7Xk1qnkuv/uzBAXDr+hQ1vIKWppLUXjn1JefLz2u1Asfl1NSkPg/uGdX/o8qPezLu22Mjnj621TsAiZq2j61JzbNolB/XnwQHwK1TzYq39xovTzd65Uv+prS2rR4rN2//9ym/1F75kltK2Wn72FGuV1N/EhwAt0TfZLB5dibXPxFoPEtsrv4fdSonTx9ts1tan/QZ+7P2CYf68iX1J8EBcOv0/a3cr4Du3St/lHb5enWQ/01YW748fbJt2+n1m6L6zN7/M5a/N175ESx9lp5tt1OTY/TqT4ID4Nbpr69/Z+7euzfcvvceOH5UTfmljwpCrcI6nF6n7+Tz90qeUVLOXp9o98+a5UvGNE5q8TyRs9N2OzU5Rq/+JDgAbh3cg5OfmEjKD3sfEpJdkra7Xem9+Trs7e9Y3oOT9792+fl+y9ek9N69Z5Sz0/a5ZlHa23o9SYID4FbBL/qWrvOSVVG+ctastBry9Qm3W6tzqrRupS0aO76SUdAbqXnndqnSlmqXH/89CQ6AW8X/J4Pk1bT03bLkuSQrbXxv+pf5EkpX8tJ0YJNGKpeXXzq+c1mn7dozvKYnSXAA3CpOcPGraavVJi1n7zXb2lrnI8dp9+TY8bW2EzfL3C5lcxaR4AC4dbr14EHm7vje+BX0n19+Fj5KXr7kdvmjwnW+njUlx0LPhOe6+PW3syXEvdezf46VL2e//vlxKS1N/vc9226nJsfo1Z8EB8Ct09d37zJ3790rf5R2+UF4vx2v0pIVOxUele6DSFq099hUz/45Vr6c5fqnsyI/OvIRrKmbRtvt1OQYvfqT4AC4VbAHJ7k9vbfPHlx8i3zfbS/l5cvP102yH8fuiXb90/6Pb5GPTp6dttupyTHswQFAMdHn4ErPIi3I78Fpt0iSFORm7P9R8tlNou3Y2aE9i46Vr93DJDgAbp3y61Xp62v/dU++txKTtLq+LfXl2O9/O+TZzWtG26M9i471YZ/3JSQ4AG5d78HFa1qNvdfyYyXLH1VTc+1nkfRtq9Wsbf/L2Rnf+C8lyUIyLhr7udptr+FpFpHgALh1MboCvT15+nHbtjev791c14tLC9d2aLRXznLPBKPmw2rzcBQSHAC3in8PzhPfq1y6kvdv71xpYlQ9Z+mfGZHgALi1dILzykJuslAHgAQHwK2lE1zb0ysLODOtMWo++JuHdpDgALi1dILzhOwGpEhwANxaOsF5zRp83u0YPgfnDwkOgFtLJzivp1d99uD87btxiuoPCQ6AW0snOBzjL7vBKxIcALdIcChAdsNcSHAA3CLBQYTshhmR4AC4tVyCe3j/7tnrtiX3p9euFy9P27Y9f/bl5tqTUfPB6zy0hgQHwC1vC/L/evv+09nrtiX3p9GueN/NX3YLRs0Hr/PQGhIcALd8LsuolP6uXP/fmGvL2slveirdtof5fmtAggPg1nIJzuvpVat2xXtts6/eQT7LjJ0PoYfjE+pwXaPVqM2e2QMSHAC3lktwyKtPEHaETGT/c2HpJw2PjUKrsZul3yRIcADcWi7Bef38kV67ZjfL59FCboo/dTh2F8zHLCLBAXBruQTHKepq5vpOqMa56jE+ZhEJDoBbyyU4wL5W56ogwQFw62J0BXp7/OHztm1Xl3duruvFpYXr/jTaNTvJuNifD/1H1sJ8boUEB8Ct5fbgHr26vW3bVXRdLy7tqkmJ5TTaNTvJuNifDyFDXe/HXfbYj7Mwn1shwQFwa7kEB8yIc9VjSHAA3OIUtQELp06coqZ8nKKmtMfawnxuhQQHwK2l9+BmX532eG2Xtln6zVPC0kaCA+DWognO6y6V13Zpm7Hf2G+VIMEBcOtfp9VIWyykG7IAAAAASUVORK5CYII=" alt="TZR Grand Prix Rider">
+  <p class="claim">Carreras de motos vistas desde la moto. Aqu&iacute; est&aacute;n <b>los nueve circuitos dibujados</b>, sus claves, <b>el que no sale en la pantalla de elegir</b> y c&oacute;mo se inclina una carretera punto a punto.</p>
+  <p class="ficha"><b>ASCII, 1986</b> - Programa de <b>H. Nishikawa</b> - 9 circuitos - <b>32 KB</b> - <b>MSX</b> - Volcado <b>f3c0c1f0...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>Aqu&iacute; no hay capturas de otro emulador.</b> Cada imagen sale de <b>leer la ROM</b> o de <b>ejecutarla</b> en un emulador nuestro.</p>
+<nav><a href="EL-JUEGO.html">El juego</a><a href="LOS-CIRCUITOS.html">Los circuitos</a><a href="EL-SONIDO.html">El sonido</a><span style="opacity:.35">|</span><a href="SECRETOS.html">Secretos</a><span style="opacity:.35">|</span><a href="POR-DENTRO.html">Por dentro</a><a href="../" style="margin-left:auto;color:var(--oro)">In English</a></nav>
+<section id="numbers">
+  <h2>El cartucho en cifras</h2>
+  <div class="cifras"><div class="cifra"><b>100 %</b><span>del binario explicado</span></div><div class="cifra"><b>811</b><span>rutinas y etiquetas</span></div><div class="cifra"><b>42,9 %</b><span>del listado comentado</span></div><div class="cifra"><b>20.818</b><span>bytes de código</span></div><div class="cifra"><b>11.950</b><span>bytes de datos</span></div><div class="cifra"><b>0</b><span>bytes sin identificar</span></div></div>
+</section>
+<section id="pages"><h2>Lo que hay dentro</h2><div class="hall"><h3>El juego</h3><ul><li><a href="EL-JUEGO.html">El juego</a>: curvas, rivales y puntos.</li><li><a href="LOS-CIRCUITOS.html">Los circuitos</a>: los nueve, dibujados, con sus claves.</li><li><a href="EL-SONIDO.html">El sonido</a>: tres, en MP3.</li></ul></div><div class="hall"><h3>Curiosidades</h3><ul><li><a href="SECRETOS.html">Secretos</a>: el noveno circuito.</li></ul></div><div class="hall"><h3>Por dentro</h3><ul><li><a href="POR-DENTRO.html">Por dentro</a>: una carretera que se inclina.</li></ul></div></section>
+<footer><p>Esto es trabajo de documentación y preservación: el código y los gráficos siguen siendo de sus autores y de ASCII, y la imagen del cartucho no se distribuye.</p></footer>

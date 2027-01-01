@@ -1,0 +1,4618 @@
+# Notas de TZR Grand Prix Rider. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x4000 0x4010 cabecera "AB" y INIT 4010h
+D 0x9162 0x9168 colores_sueltos Letreros, semaforo, raya y caidas
+D 0x9168 0x916C colores_de_los_rivales Cuatro
+D 0x916C 0x9175 tramos_de_distancia Cada vez mas cortos
+D 0x9175 0x917D mascaras_del_borde_izquierdo Una por punto
+D 0x917D 0x9185 mascaras_del_borde_derecho Una por punto
+D 0x9185 0x9197 donde_esta_cada_circuito Nueve
+D 0x9197 0x91BB claves Cuatro letras por circuito
+D 0x91BB 0x92F6 rotulos 1 es la A; 26h, el cero; cero, el final
+D 0x92F6 0x935A nombres_de_la_clasificacion Diez de diez letras
+D 0x935A 0x936E puntos_de_la_clasificacion Entre diez, en BCD
+D 0x936E 0x93EF musica_de_la_carrera Una nota por byte
+D 0x93EF 0x9426 musica_de_la_meta_a Duracion y nota
+D 0x9426 0x943A musica_de_la_meta_b Solo notas
+D 0x943A 0x944E musica_de_la_meta_c Solo notas
+D 0x944E 0x9502 musica_de_la_portada_a Duracion y nota; el trozo que se repite, en 9476h
+D 0x9502 0x96A0 musica_de_la_portada_b El trozo que se repite, en 9526h
+D 0x96A0 0x97BE musica_de_la_portada_c El trozo que se repite, en 96C4h
+D 0x97BE 0x97F0 circuito_1 Limite, vueltas, colores, horizonte y curvas
+D 0x97F0 0x9838 circuito_2 RAIN
+D 0x9838 0x9876 circuito_3 DUNE
+D 0x9876 0x98C0 circuito_4 COLD
+D 0x98C0 0x9904 circuito_5 DUSK
+D 0x9904 0x993C circuito_6 DARK
+D 0x993C 0x99C6 circuito_7 BLIN
+D 0x99C6 0x9A1D circuito_8 DAWN
+D 0x9A1D 0x9DBD agujas_del_cuentavueltas 29 de 32 bytes
+D 0x9DBD 0x9E06 firma_escondida No sale en pantalla
+D 0x9E06 0x9E87 circuito_9 HNKY
+D 0x9E87 0xA0FF relleno FFh y 00h
+D 0xA0FF 0xA27F letras 48 de ocho bytes
+D 0xA27F 0xA2CF cifras_del_marcador Diez
+D 0xA2CF 0xA2EF semaforo 16 por 16
+D 0xA2EF 0xA36F arbusto_izquierdo Cuatro tamanos
+D 0xA36F 0xA3EF arbusto_derecho Cuatro tamanos
+D 0xA3EF 0xA46F flecha_izquierda Cuatro tamanos
+D 0xA46F 0xA4EF flecha_derecha Cuatro tamanos
+D 0xA4EF 0xA56F mancha_de_aceite Cuatro tamanos
+D 0xA56F 0xA64F montana Siete inclinaciones
+D 0xA64F 0xA72F ciudad Siete inclinaciones
+D 0xA72F 0xA74F nube 16 por 16
+D 0xA74F 0xA7EF rival_lejisimos Cinco inclinaciones
+D 0xA7EF 0xAA6F rival_lejos Dos tamanos por cinco inclinaciones, a dos colores
+D 0xAA6F 0xACEF rival_cerca Cinco inclinaciones de cuatro sprites
+D 0xACEF 0xAF6F rival_muy_cerca Cinco inclinaciones de cuatro sprites
+D 0xAF6F 0xB52A manillar Dibujos, apretados
+D 0xB52A 0xB672 colores_del_manillar Apretados
+D 0xB672 0xB9A8 titulo Dibujos, apretados
+D 0xB9A8 0xBCBF colores_del_titulo Apretados
+D 0xBCBF 0xC000 planos_de_los_circuitos Apretados
+B 0x4010 ===== EL ARRANQUE =====
+L 0x4010 inicio
+C 0x4010 para volver aqui desde cualquier sitio
+C 0x4014 la pila, debajo del sistema
+C 0x4017 tambien si esta ampliada
+C 0x401A la pagina 2 del cartucho
+L 0x4022 ranura_del_cartucho tambien si esta ampliada
+C 0x4027 la de la pagina 1
+C 0x4030 esta ampliada?
+C 0x4038 la de dentro
+L 0x403C pon_la_interrupcion_de_la_carrera reloj y musica
+C 0x403D el gancho de la interrupcion
+L 0x4040 pon_la_interrupcion_de_la_carrera_p1
+C 0x4040 el gancho que habia
+C 0x4043 guarda la que habia
+C 0x4046 5 bytes
+C 0x4048 un JP
+C 0x404A el gancho de la interrupcion
+L 0x4055 pon_la_interrupcion_de_la_meta la musica corta
+C 0x4056 el gancho de la interrupcion
+C 0x4059 el gancho que habia
+C 0x405C guarda la que habia
+C 0x405F 5 bytes
+C 0x4061 un JP
+C 0x4063 el gancho de la interrupcion
+L 0x406E pon_la_interrupcion_de_la_portada la musica a tres voces
+C 0x406F el gancho de la interrupcion
+C 0x4072 el gancho que habia
+C 0x4075 guarda la que habia
+C 0x4078 5 bytes
+C 0x407A un JP
+C 0x407C el gancho de la interrupcion
+L 0x4087 quita_la_interrupcion como estaba
+C 0x4088 el gancho que habia
+C 0x408B el gancho de la interrupcion
+C 0x408E cinco bytes
+C 0x4091 5 bytes
+L 0x4095 prepara_la_clasificacion
+C 0x4098 los otros ganchos, a nada
+C 0x409F los diez nombres
+C 0x40A2 los diez mejores nombres
+C 0x40A5 diez letras cada uno
+C 0x40A8 100 bytes
+C 0x40AA y sus puntos
+C 0x40AD los diez mejores puntos
+C 0x40B0 dos bytes cada uno
+C 0x40B3 20 bytes
+C 0x40B5 aun no hay puntos
+C 0x40B8 los puntos
+L 0x40BB portada_otra_vez
+C 0x40BB sin chasquido de teclas
+C 0x40BF desde el principio
+L 0x40C2 portada_otra_vez_p1
+C 0x40C2 es una demostracion
+C 0x40C4 es la demostracion
+C 0x40C7 con sus letras, y luego la clasificacion
+L 0x40CA empieza_una_partida
+C 0x40CA tres opciones
+C 0x40CD como estaba
+C 0x40D3 juega una persona
+C 0x40D4 es la demostracion
+C 0x40D7 sin puntos
+C 0x40DA los puntos
+C 0x40DD primera vuelta, primer circuito
+C 0x40DE la ronda
+C 0x40E1 el circuito
+L 0x40E4 elige_el_circuito
+C 0x40E4 ocho planos, y el teclado
+L 0x40E7 monta_el_circuito
+C 0x40E7 los nueve circuitos
+C 0x40EA el circuito
+C 0x40ED por 2
+C 0x40F3 el tiempo y las vueltas ya estan leidos
+C 0x40FB el color de la hierba contra el cielo
+C 0x4100 el de la pista contra la hierba
+C 0x4105 y el del cielo
+C 0x410A el de los arbustos
+C 0x410F el de las flechas
+C 0x4114 el del aceite
+C 0x4117 que hay en el horizonte, en cada tercio de vuelta
+C 0x411A lo que hay en el horizonte
+C 0x411D 6 bytes
+C 0x411F las curvas, sueltas
+C 0x4122 tantas veces este, o tantos tal cual
+C 0x4126 donde acaba el circuito
+C 0x4129 ocho rectas mas, para mirar lejos
+L 0x412B monta_el_circuito_p1
+C 0x4130 negro
+C 0x413C la carretera vista desde el borde
+C 0x413E C puntos entre 64 lineas
+C 0x4141 64 medidas
+C 0x4144 lo que falta hasta el otro borde en cada linea
+C 0x4147 el mapa, 72 por 78
+C 0x414A 64 bytes
+C 0x414C su diagonal, una sola vez
+C 0x414F su diagonal, una sola vez
+C 0x4152 sprites de 16 por 16, al doble
+C 0x41AC 4 veces
+L 0x41B0 monta_el_circuito_p2
+C 0x41B5 cuatro casillas cada uno
+C 0x41C5 en medio de la carretera
+C 0x41C7 donde va la moto, de lado a lado
+C 0x41CA a cero
+C 0x41CC el cartel de la derecha: a que distancia
+C 0x41D1 el cartel de la izquierda: a que distancia
+C 0x41D5 la velocidad
+C 0x41D8 lo que falta para el trozo siguiente
+C 0x41DB las vueltas del motor
+C 0x41DE las vueltas del motor, la parte fina
+C 0x41E1 cuantas caidas
+C 0x41E4 cuantas veces se ha pasado de vueltas
+C 0x41E7 cuantas salidas de la pista
+C 0x41EA ha dado en el cartel de la derecha
+C 0x41ED ha dado en el cartel de la izquierda
+C 0x41F0 la rueda chirria
+C 0x41F3 lo que queda de resbalar
+C 0x41F6 lo que queda del cambio
+C 0x41F9 lo que queda para levantarse
+C 0x41FC ha acabado
+C 0x41FF hay aceite
+C 0x4202 sin usar
+C 0x4205 los pitidos de vuelta nueva
+C 0x4208 ha dado la ultima vuelta
+C 0x420B el motor ya no acelera
+C 0x420E los cuadros de cada segundo
+C 0x4211 los segundos
+C 0x4214 los minutos
+C 0x4217 a la izquierda, una flecha
+C 0x421A a la derecha, una flecha
+C 0x421D el rival puede venir de atras
+C 0x4220 ha soltado la palanca
+C 0x4223 sin ruido de otra moto
+C 0x4225 no suena la moto del rival
+C 0x4228 primera marcha
+C 0x422A la marcha
+C 0x422D las vueltas que tiene
+C 0x4230 las vueltas que quedan
+C 0x4233 el horizonte, en medio
+C 0x4236 donde esta el horizonte
+C 0x4239 con sitio, velocidad y color al azar
+C 0x423C la velocidad del rival
+C 0x423F el rival, sin salir
+C 0x4241 la velocidad del rival
+C 0x4245 a que distancia esta el rival
+C 0x4248 diez pasos sin rivales
+C 0x424A lo que falta para que salga otro rival
+C 0x424D el principio del circuito
+C 0x4250 por que trozo del circuito va
+C 0x4253 el marcador y el semaforo
+B 0x4256 ===== LA CARRERA: SEIS CURVAS Y LA RECTA =====
+L 0x4256 recta mira si empieza una curva
+C 0x4256 ha pasado la ultima vuelta?
+C 0x4259 aun quedan vueltas
+C 0x425A hasta pasar la raya
+C 0x425D 1, derecha; FFh, izquierda; y mira las teclas
+C 0x4261 palanca a la izquierda
+C 0x4264 a la derecha
+C 0x4267 lo que se mueve de lado
+L 0x426A recta_p1
+C 0x426A no se inclina
+C 0x426B cuanto lleva la palanca hacia un lado
+L 0x426E recta_p2
+C 0x426E recta
+C 0x426F cuanto va inclinada: de 3 a -3
+C 0x4272 de las 64 lineas
+C 0x4275 256 caracteres, punto a punto
+C 0x4278 con acarreo, se acabo el tiempo
+C 0x427E los dibujos de la carretera
+C 0x4284 256 caracteres
+C 0x428A los carteles, en recto
+C 0x428D y mira si se ha chocado con uno
+C 0x4290 el horizonte, en recto
+C 0x4293 segun las curvas
+C 0x4296 con acarreo, se acabo el tiempo
+C 0x429C el aceite
+C 0x429F y el rival
+C 0x42A2 o a la mancha de aceite
+C 0x42A5 lo que se mueve de lado
+C 0x42A8 curvas, arcen y vueltas
+C 0x42AB mira si empieza una curva
+L 0x42AE recta_p3
+C 0x42AE ocho puntos a la izquierda
+C 0x42B0 lo que se mueve de lado
+C 0x42B3 el desvio de la curva en cada linea
+C 0x42B6 la carretera ya se va hacia alli?
+C 0x42BA cuanto lleva la palanca hacia un lado
+C 0x42BD sin palanca
+L 0x42C2 recta_p4
+C 0x42C3 cuanto lleva la palanca hacia un lado
+C 0x42C6 tres pasos para inclinarse
+C 0x42CC cuanto lleva la palanca hacia un lado
+C 0x42CF acaba de inclinarse
+C 0x42D0 acaba de inclinarse
+L 0x42D3 inclinado_1_izquierda la cuesta mas suave
+C 0x42D3 1, derecha; FFh, izquierda; y mira las teclas
+C 0x42DD a la derecha
+L 0x42DF inclinado_1_izquierda_p1
+C 0x42DF lo que se mueve de lado
+C 0x42E2 cuanto lleva la palanca hacia un lado
+C 0x42E5 sin palanca
+L 0x42EA inclinado_1_izquierda_p2
+C 0x42EB cuanto lleva la palanca hacia un lado
+C 0x42EE dos pasos para levantarse
+L 0x42F3 inclinado_1_izquierda_p3
+C 0x42F4 cuanto lleva la palanca hacia un lado
+C 0x42F7 los colores, derechos otra vez
+C 0x42FD y mira si se ha chocado con uno
+C 0x4303 segun las curvas
+L 0x4309 inclinado_1_izquierda_p4
+C 0x4309 ocho puntos a la izquierda
+C 0x430B lo que se mueve de lado
+C 0x430E el desvio de la curva en cada linea
+C 0x4318 el desvio de la curva en cada linea
+L 0x431F inclinado_1_izquierda_p5
+C 0x431F cuanto lleva la palanca hacia un lado
+C 0x4322 sin palanca
+L 0x4327 inclinado_1_izquierda_p6
+C 0x4328 cuanto lleva la palanca hacia un lado
+C 0x432B tres pasos para inclinarse mas
+L 0x4330 inclinado_1_izquierda_p7
+C 0x4330 inclinado uno
+C 0x4332 cuanto va inclinada: de 3 a -3
+C 0x4335 de las 64 lineas
+C 0x433B los bordes, a cero
+L 0x433E inclinado_1_izquierda_p8
+C 0x433E un borde, ya girado
+C 0x4343 los bordes, girados
+C 0x4346 rellena los huecos
+C 0x4349 con acarreo, se acabo el tiempo
+C 0x434F los carteles, girados
+C 0x4352 acaba de inclinarse
+C 0x4355 ya estaba inclinada
+C 0x4356 y mira si se ha chocado con uno
+C 0x435C el aceite
+C 0x435F y el rival
+C 0x4362 acaba de inclinarse
+C 0x4365 ya estaba inclinada
+C 0x4366 o a la mancha de aceite
+C 0x436C dibuja la carretera
+C 0x436F y la manda
+C 0x4372 acaba de inclinarse
+C 0x4375 ya estaba inclinada
+C 0x4376 con sus colores, la primera vez
+C 0x437A acaba de inclinarse
+C 0x4380 y mira si se ha chocado con uno
+C 0x4386 el horizonte
+C 0x4389 segun las curvas
+C 0x438C con acarreo, se acabo el tiempo
+C 0x4398 o a la mancha de aceite
+C 0x439E lo que se mueve de lado
+C 0x43A1 curvas, arcen y vueltas
+C 0x43A4 la cuesta mas suave
+C 0x43A7 cuanto lleva la palanca hacia un lado
+C 0x43AA sin palanca
+C 0x43AB la cuesta mas suave
+C 0x43AF cuanto lleva la palanca hacia un lado
+C 0x43B2 la cuesta mas suave
+L 0x43B5 inclinado_1_izquierda_p9
+C 0x43B6 cuanto lleva la palanca hacia un lado
+C 0x43B9 acaba de inclinarse
+C 0x43BA acaba de inclinarse
+L 0x43BD inclinado_2_izquierda la de en medio
+C 0x43BD 1, derecha; FFh, izquierda; y mira las teclas
+C 0x43C7 a la derecha
+L 0x43C9 inclinado_2_izquierda_p1
+C 0x43C9 lo que se mueve de lado
+C 0x43CC cuanto lleva la palanca hacia un lado
+C 0x43CF sin palanca
+L 0x43D4 inclinado_2_izquierda_p2
+C 0x43D5 cuanto lleva la palanca hacia un lado
+C 0x43D8 dos pasos para levantarse
+L 0x43DD inclinado_2_izquierda_p3
+C 0x43DE cuanto lleva la palanca hacia un lado
+C 0x43E1 los colores de la inclinacion de antes
+C 0x43E7 y mira si se ha chocado con uno
+C 0x43ED segun las curvas
+L 0x43F3 inclinado_2_izquierda_p4
+C 0x43F3 ocho puntos a la izquierda
+C 0x43F5 lo que se mueve de lado
+C 0x43F8 por que trozo del circuito va
+C 0x43FB lo que viene dentro de siete trozos
+C 0x4404 cuanto lleva la palanca hacia un lado
+C 0x4407 sin palanca
+L 0x440C inclinado_2_izquierda_p5
+C 0x440D cuanto lleva la palanca hacia un lado
+C 0x4410 tres pasos para inclinarse mas
+L 0x4415 inclinado_2_izquierda_p6
+C 0x4415 inclinado dos
+C 0x4417 cuanto va inclinada: de 3 a -3
+C 0x441A de las 64 lineas
+C 0x4420 los bordes, a cero
+L 0x4423 inclinado_2_izquierda_p7
+C 0x4423 un borde, ya girado
+C 0x4428 los bordes, girados
+C 0x442B rellena los huecos
+C 0x442E con acarreo, se acabo el tiempo
+C 0x4434 los carteles, girados
+C 0x4437 acaba de inclinarse
+C 0x443A ya estaba inclinada
+C 0x443B y mira si se ha chocado con uno
+C 0x4441 el aceite
+C 0x4444 y el rival
+C 0x4447 acaba de inclinarse
+C 0x444A ya estaba inclinada
+C 0x444B o a la mancha de aceite
+C 0x4451 dibuja la carretera
+C 0x4454 y la manda
+C 0x4457 acaba de inclinarse
+C 0x445A ya estaba inclinada
+C 0x445B con sus colores, la primera vez
+C 0x445F acaba de inclinarse
+C 0x4465 y mira si se ha chocado con uno
+C 0x446B el horizonte
+C 0x446E segun las curvas
+C 0x4471 con acarreo, se acabo el tiempo
+C 0x447D o a la mancha de aceite
+C 0x4483 lo que se mueve de lado
+C 0x4486 curvas, arcen y vueltas
+C 0x4489 la de en medio
+C 0x448C cuanto lleva la palanca hacia un lado
+C 0x448F sin palanca
+C 0x4490 la de en medio
+C 0x4494 cuanto lleva la palanca hacia un lado
+C 0x4497 la de en medio
+L 0x449A inclinado_2_izquierda_p8
+C 0x449B cuanto lleva la palanca hacia un lado
+C 0x449E acaba de inclinarse
+C 0x449F acaba de inclinarse
+L 0x44A2 inclinado_3_izquierda la mas fuerte
+C 0x44A2 1, derecha; FFh, izquierda; y mira las teclas
+C 0x44AC a la derecha
+L 0x44AE inclinado_3_izquierda_p1
+C 0x44AE lo que se mueve de lado
+C 0x44B1 cuanto lleva la palanca hacia un lado
+C 0x44B4 sin palanca
+L 0x44B9 inclinado_3_izquierda_p2
+C 0x44BA cuanto lleva la palanca hacia un lado
+C 0x44BD dos pasos para levantarse
+L 0x44C2 inclinado_3_izquierda_p3
+C 0x44C3 cuanto lleva la palanca hacia un lado
+C 0x44C6 los colores de la inclinacion de antes
+C 0x44CC y mira si se ha chocado con uno
+C 0x44D2 segun las curvas
+L 0x44D8 inclinado_3_izquierda_p4
+C 0x44D8 ocho puntos a la izquierda
+C 0x44DA lo que se mueve de lado
+C 0x44DD por que trozo del circuito va
+C 0x44E0 lo que viene dentro de siete trozos
+C 0x44E9 cuanto lleva la palanca hacia un lado
+C 0x44EC sin palanca
+L 0x44F1 inclinado_3_izquierda_p5
+C 0x44F1 cuanto lleva la palanca hacia un lado
+L 0x44F4 inclinado_3_izquierda_p6
+C 0x44F4 inclinado tres
+C 0x44F6 cuanto va inclinada: de 3 a -3
+C 0x44F9 de las 64 lineas
+C 0x44FF los bordes, a cero
+L 0x4502 inclinado_3_izquierda_p7
+C 0x4502 un borde, ya girado
+C 0x4507 los bordes, girados
+C 0x450A rellena los huecos
+C 0x450D con acarreo, se acabo el tiempo
+C 0x4513 los carteles, girados
+C 0x4516 acaba de inclinarse
+C 0x4519 ya estaba inclinada
+C 0x451A y mira si se ha chocado con uno
+C 0x451D desde la izquierda
+C 0x4520 el aceite
+C 0x4523 y el rival
+C 0x4526 acaba de inclinarse
+C 0x4529 ya estaba inclinada
+C 0x452A o a la mancha de aceite
+C 0x452D desde la izquierda
+C 0x4530 dibuja la carretera
+C 0x4533 y la manda
+C 0x4536 acaba de inclinarse
+C 0x4539 ya estaba inclinada
+C 0x453A con sus colores, la primera vez
+C 0x453E acaba de inclinarse
+C 0x4544 y mira si se ha chocado con uno
+C 0x4547 desde la izquierda
+C 0x454A el horizonte
+C 0x454D segun las curvas
+C 0x4550 con acarreo, se acabo el tiempo
+C 0x455C o a la mancha de aceite
+C 0x455F desde la izquierda
+C 0x4562 lo que se mueve de lado
+C 0x4565 curvas, arcen y vueltas
+C 0x4568 la mas fuerte
+C 0x456B cuanto lleva la palanca hacia un lado
+C 0x456E sin palanca
+C 0x456F la mas fuerte
+C 0x4573 cuanto lleva la palanca hacia un lado
+C 0x4576 la mas fuerte
+L 0x4579 se_endereza desde la izquierda
+C 0x4579 de la tercera a la segunda
+L 0x457C se_endereza_p1
+C 0x457C de la segunda a la primera
+C 0x457F y de la primera, a la recta
+C 0x4585 y mira si se ha chocado con uno
+C 0x458B segun las curvas
+C 0x458F cuanto lleva la palanca hacia un lado
+C 0x4592 mira si empieza una curva
+L 0x4595 se_endereza_p2
+C 0x4595 ocho puntos a la derecha
+C 0x4597 lo que se mueve de lado
+C 0x459A el desvio de la curva en cada linea
+C 0x459D la carretera ya se va hacia alli?
+C 0x45A1 cuanto lleva la palanca hacia un lado
+C 0x45A4 sin palanca
+L 0x45A9 se_endereza_p3
+C 0x45AA cuanto lleva la palanca hacia un lado
+C 0x45AD tres pasos para inclinarse
+C 0x45B3 cuanto lleva la palanca hacia un lado
+C 0x45B6 acaba de inclinarse
+C 0x45B7 acaba de inclinarse
+L 0x45BA inclinado_1_derecha la mas suave
+C 0x45BA 1, derecha; FFh, izquierda; y mira las teclas
+C 0x45C4 a la izquierda
+L 0x45C6 inclinado_1_derecha_p1
+C 0x45C6 lo que se mueve de lado
+C 0x45C9 cuanto lleva la palanca hacia un lado
+C 0x45CC sin palanca
+L 0x45D1 inclinado_1_derecha_p2
+C 0x45D2 cuanto lleva la palanca hacia un lado
+C 0x45D5 dos pasos para levantarse
+L 0x45DA inclinado_1_derecha_p3
+C 0x45DB cuanto lleva la palanca hacia un lado
+C 0x45DE los colores, derechos otra vez
+C 0x45E4 y mira si se ha chocado con uno
+C 0x45EA segun las curvas
+L 0x45F0 inclinado_1_derecha_p4
+C 0x45F0 ocho puntos a la derecha
+C 0x45F2 lo que se mueve de lado
+C 0x45F5 el desvio de la curva en cada linea
+C 0x45FC cuanto lleva la palanca hacia un lado
+C 0x45FF sin palanca
+L 0x4604 inclinado_1_derecha_p5
+C 0x4605 cuanto lleva la palanca hacia un lado
+C 0x4608 tres pasos para inclinarse mas
+L 0x460D inclinado_1_derecha_p6
+C 0x460D inclinado uno, al otro lado
+C 0x460F cuanto va inclinada: de 3 a -3
+C 0x4612 de las 64 lineas
+C 0x4618 los bordes, a cero
+L 0x461B inclinado_1_derecha_p7
+C 0x461B un borde, ya girado
+C 0x4620 los bordes, girados
+C 0x4623 rellena los huecos
+C 0x4626 con acarreo, se acabo el tiempo
+C 0x462C los carteles, girados
+C 0x462F acaba de inclinarse
+C 0x4632 ya estaba inclinada
+C 0x4633 y mira si se ha chocado con uno
+C 0x4639 el aceite
+C 0x463C y el rival
+C 0x463F acaba de inclinarse
+C 0x4642 ya estaba inclinada
+C 0x4643 o a la mancha de aceite
+C 0x4649 dibuja la carretera
+C 0x464C y la manda
+C 0x464F acaba de inclinarse
+C 0x4652 ya estaba inclinada
+C 0x4653 con sus colores, la primera vez
+C 0x4657 acaba de inclinarse
+C 0x465D y mira si se ha chocado con uno
+C 0x4663 el horizonte
+C 0x4666 segun las curvas
+C 0x4669 con acarreo, se acabo el tiempo
+C 0x4675 o a la mancha de aceite
+C 0x467B lo que se mueve de lado
+C 0x467E curvas, arcen y vueltas
+C 0x4681 la mas suave
+C 0x4684 cuanto lleva la palanca hacia un lado
+C 0x4687 sin palanca
+C 0x4688 la mas suave
+C 0x468C cuanto lleva la palanca hacia un lado
+C 0x468F la mas suave
+L 0x4692 inclinado_1_derecha_p8
+C 0x4693 cuanto lleva la palanca hacia un lado
+C 0x4696 acaba de inclinarse
+C 0x4697 acaba de inclinarse
+L 0x469A inclinado_2_derecha la de en medio
+C 0x469A 1, derecha; FFh, izquierda; y mira las teclas
+C 0x46A4 a la izquierda
+L 0x46A6 inclinado_2_derecha_p1
+C 0x46A6 lo que se mueve de lado
+C 0x46A9 cuanto lleva la palanca hacia un lado
+C 0x46AC sin palanca
+L 0x46B1 inclinado_2_derecha_p2
+C 0x46B2 cuanto lleva la palanca hacia un lado
+C 0x46B5 dos pasos para levantarse
+L 0x46BA inclinado_2_derecha_p3
+C 0x46BB cuanto lleva la palanca hacia un lado
+C 0x46BE los colores de la inclinacion de antes
+C 0x46C4 y mira si se ha chocado con uno
+C 0x46CA segun las curvas
+L 0x46D0 inclinado_2_derecha_p4
+C 0x46D0 ocho puntos a la derecha
+C 0x46D2 lo que se mueve de lado
+C 0x46D5 por que trozo del circuito va
+C 0x46D8 lo que viene dentro de cinco trozos
+C 0x46E1 cuanto lleva la palanca hacia un lado
+C 0x46E4 sin palanca
+L 0x46E9 inclinado_2_derecha_p5
+C 0x46EA cuanto lleva la palanca hacia un lado
+C 0x46ED tres pasos para inclinarse mas
+L 0x46F2 inclinado_2_derecha_p6
+C 0x46F2 inclinado dos, al otro lado
+C 0x46F4 cuanto va inclinada: de 3 a -3
+C 0x46F7 de las 64 lineas
+C 0x46FD los bordes, a cero
+L 0x4700 inclinado_2_derecha_p7
+C 0x4700 un borde, ya girado
+C 0x4705 los bordes, girados
+C 0x4708 rellena los huecos
+C 0x470B con acarreo, se acabo el tiempo
+C 0x4711 los carteles, girados
+C 0x4714 acaba de inclinarse
+C 0x4717 ya estaba inclinada
+C 0x4718 y mira si se ha chocado con uno
+C 0x471E el aceite
+C 0x4721 y el rival
+C 0x4724 acaba de inclinarse
+C 0x4727 ya estaba inclinada
+C 0x4728 o a la mancha de aceite
+C 0x472E dibuja la carretera
+C 0x4731 y la manda
+C 0x4734 acaba de inclinarse
+C 0x4737 ya estaba inclinada
+C 0x4738 con sus colores, la primera vez
+C 0x473C acaba de inclinarse
+C 0x4742 y mira si se ha chocado con uno
+C 0x4748 el horizonte
+C 0x474B segun las curvas
+C 0x474E con acarreo, se acabo el tiempo
+C 0x475A o a la mancha de aceite
+C 0x4760 lo que se mueve de lado
+C 0x4763 curvas, arcen y vueltas
+C 0x4766 la de en medio
+C 0x4769 cuanto lleva la palanca hacia un lado
+C 0x476C sin palanca
+C 0x476D la de en medio
+C 0x4771 cuanto lleva la palanca hacia un lado
+C 0x4774 la de en medio
+L 0x4777 inclinado_2_derecha_p8
+C 0x4778 cuanto lleva la palanca hacia un lado
+C 0x477B acaba de inclinarse
+C 0x477C acaba de inclinarse
+L 0x477F inclinado_3_derecha la mas fuerte
+C 0x477F 1, derecha; FFh, izquierda; y mira las teclas
+C 0x4789 a la izquierda
+L 0x478B inclinado_3_derecha_p1
+C 0x478B lo que se mueve de lado
+C 0x478E cuanto lleva la palanca hacia un lado
+C 0x4791 sin palanca
+L 0x4796 inclinado_3_derecha_p2
+C 0x4797 cuanto lleva la palanca hacia un lado
+C 0x479A dos pasos para levantarse
+L 0x479F inclinado_3_derecha_p3
+C 0x47A0 cuanto lleva la palanca hacia un lado
+C 0x47A3 los colores de la inclinacion de antes
+C 0x47A9 y mira si se ha chocado con uno
+C 0x47AF segun las curvas
+L 0x47B5 inclinado_3_derecha_p4
+C 0x47B5 ocho puntos a la derecha
+C 0x47B7 lo que se mueve de lado
+C 0x47BA por que trozo del circuito va
+C 0x47BD lo que viene dentro de siete trozos
+C 0x47C6 cuanto lleva la palanca hacia un lado
+C 0x47C9 sin palanca
+L 0x47CE inclinado_3_derecha_p5
+L 0x47CF inclinado_3_derecha_p6
+C 0x47CF inclinado tres, al otro lado
+C 0x47D1 cuanto va inclinada: de 3 a -3
+C 0x47D4 de las 64 lineas
+C 0x47DA los bordes, a cero
+L 0x47DD inclinado_3_derecha_p7
+C 0x47DD un borde, ya girado
+C 0x47E2 los bordes, girados
+C 0x47E5 rellena los huecos
+C 0x47E8 con acarreo, se acabo el tiempo
+C 0x47EE los carteles, girados
+C 0x47F1 acaba de inclinarse
+C 0x47F4 ya estaba inclinada
+C 0x47F5 y mira si se ha chocado con uno
+C 0x47FB el aceite
+C 0x47FE y el rival
+C 0x4801 acaba de inclinarse
+C 0x4804 ya estaba inclinada
+C 0x4805 o a la mancha de aceite
+C 0x480B dibuja la carretera
+C 0x480E y la manda
+C 0x4811 acaba de inclinarse
+C 0x4814 ya estaba inclinada
+C 0x4815 con sus colores, la primera vez
+C 0x4819 acaba de inclinarse
+C 0x481F y mira si se ha chocado con uno
+C 0x4825 el horizonte
+C 0x4828 segun las curvas
+C 0x482B con acarreo, se acabo el tiempo
+C 0x4837 o a la mancha de aceite
+C 0x483D lo que se mueve de lado
+C 0x4840 curvas, arcen y vueltas
+C 0x4843 la mas fuerte
+C 0x4846 cuanto lleva la palanca hacia un lado
+C 0x4849 sin palanca
+C 0x484A la mas fuerte
+C 0x484E cuanto lleva la palanca hacia un lado
+C 0x4851 la mas fuerte
+L 0x4854 se_endereza_desde_la_derecha
+C 0x4854 de la tercera a la segunda
+L 0x4857 se_endereza_desde_la_derecha_p1
+C 0x4857 de la segunda a la primera
+C 0x485A y de la primera, a la recta
+C 0x4860 y mira si se ha chocado con uno
+C 0x4866 segun las curvas
+C 0x486A cuanto lleva la palanca hacia un lado
+C 0x486D mira si empieza una curva
+B 0x4870 ===== LA META Y LOS PUNTOS =====
+L 0x4870 ultima_recta hasta pasar la raya
+C 0x4870 la raya, aun lejos
+C 0x4871 a que distancia esta la meta
+C 0x4874 que lineas de puntos ocupa la meta
+L 0x4877 ultima_recta_p1
+C 0x4877 1, derecha; FFh, izquierda; y mira las teclas
+C 0x487A la palanca, por ocho
+C 0x487D lo que se mueve de lado
+C 0x4880 siempre recto
+C 0x4883 por que trozo del circuito va
+C 0x4886 de las 64 lineas
+C 0x4889 256 caracteres, punto a punto
+C 0x488C con acarreo, se acabo el tiempo
+C 0x4892 los dibujos de la carretera
+C 0x4898 256 caracteres
+C 0x489E los carteles, en recto
+C 0x48A1 y mira si se ha chocado con uno
+C 0x48A4 el horizonte, en recto
+C 0x48A7 segun las curvas
+C 0x48AA con acarreo, se acabo el tiempo
+C 0x48B6 o a la mancha de aceite
+C 0x48B9 acerca la raya
+L 0x48BF ultima_recta_p2
+C 0x48BF lo que se mueve de lado
+C 0x48C2 un paso mas
+L 0x48C8 ultima_recta_p3
+C 0x48C8 corta el motor
+C 0x48CA ha acabado
+C 0x48CD el motor ya no acelera
+C 0x48D0 la velocidad
+C 0x48D3 hasta que se pare
+C 0x48D7 como estaba
+C 0x48DD sin sonido
+C 0x48DF lo que suena en cada voz
+C 0x48E5 GOAL
+C 0x48E8 en los sprites
+C 0x48EB hasta un cero
+C 0x48F1 a esa altura
+C 0x48F7 la mitad izquierda
+C 0x48FD su dibujo
+C 0x4910 la mitad derecha
+C 0x4916 su dibujo
+C 0x4922 la musica de la meta
+C 0x4925 la voz A
+C 0x4928 musica de la meta b
+C 0x492B la voz B
+C 0x492E musica de la meta c
+C 0x4931 la voz C
+C 0x4936 lo que falta para la nota
+C 0x4939 cada cuanto toca la musica
+C 0x493C lo que le queda a la nota
+C 0x493F volumen de la voz A
+C 0x4941 las tres voces, con caida
+C 0x4955 lo que tarda
+C 0x4960 la musica corta
+C 0x4963 veinte vueltas de 256
+L 0x4967 ultima_recta_p4
+C 0x4967 en rojo
+C 0x4969 los letreros del marcador
+C 0x496C cinco
+L 0x4977 ultima_recta_p5
+C 0x4977 y en blanco
+C 0x497C 40 lineas
+C 0x4987 GOAL parpadea
+C 0x498D un color por otro
+C 0x49A2 como estaba
+C 0x49B1 sin sonido
+C 0x49B3 lo que suena en cada voz
+C 0x49BB el color del caracter 128, linea 0
+C 0x49BE 768 lineas
+C 0x49C6 el color del caracter 288, linea 0
+C 0x49C9 1280 lineas
+C 0x49D4 1280 lineas
+C 0x49DA QUALIFY
+C 0x49E0 hasta un cero
+C 0x49E3 el tiempo limite
+C 0x49E9 minutos y segundos
+C 0x49EC YOUR TIME
+C 0x49F2 hasta un cero
+C 0x49F5 los segundos
+C 0x49FB minutos y segundos
+C 0x49FE SCORE
+C 0x4A04 hasta un cero
+C 0x4A0D cinco cifras; la ultima, siempre un cero
+C 0x4A10 al escribir
+C 0x4A15 A, cuantas
+C 0x4A18 el circuito
+C 0x4A1B cada cuatro circuitos,
+C 0x4A20 la ronda
+C 0x4A23 y cada vuelta entera, dos mas
+C 0x4A25 mas puntos por segundo
+C 0x4A27 puntos por segundo, o el plano que parpadea
+C 0x4A2A los segundos
+C 0x4A2D el tiempo limite
+C 0x4A31 los puntos de este
+L 0x4A34 ultima_recta_p6
+C 0x4A34 compara HL y DE
+C 0x4A39 un segundo mas,
+C 0x4A3B en decimal
+C 0x4A3D hasta el limite
+C 0x4A42 un minuto
+C 0x4A47 en decimal
+L 0x4A49 ultima_recta_p7
+C 0x4A4D puntos por segundo, o el plano que parpadea
+C 0x4A50 por cada segundo que sobra
+C 0x4A51 en decimal
+C 0x4A59 en decimal
+L 0x4A5B ultima_recta_p8
+C 0x4A5F cinco cifras; la ultima, siempre un cero
+C 0x4A62 al escribir
+C 0x4A65 un momento, para verlo subir
+L 0x4A68 ultima_recta_p9
+C 0x4A6A para verlo subir
+C 0x4A6F los segundos
+L 0x4A73 ultima_recta_p10
+C 0x4A73 los puntos por el tiempo
+C 0x4A79 A, cuantas
+C 0x4A7C BONUS
+C 0x4A82 hasta un cero
+C 0x4A85 setenta, con cambio de marchas
+C 0x4A88 cambio automatico
+C 0x4A8B con cambio manual
+C 0x4A8E sesenta, con el automatico
+L 0x4A90 ultima_recta_p11
+C 0x4A90 cuantas caidas
+C 0x4A94 cuantas veces se ha pasado de vueltas
+C 0x4A98 cuantas salidas de la pista
+C 0x4A9D menos las caidas,
+C 0x4AA0 en decimal
+C 0x4AA1 las veces que ha pasado de vueltas
+C 0x4AA4 en decimal
+C 0x4AA5 y las salidas de la pista
+C 0x4AA8 en decimal
+L 0x4AAC ultima_recta_p12
+C 0x4AAC sin premio
+L 0x4AAE ultima_recta_p13
+C 0x4AAE el premio
+C 0x4AB4 cinco cifras; la ultima, siempre un cero
+C 0x4AB7 al escribir
+C 0x4ABC A, cuantas
+C 0x4ABF TOTAL
+C 0x4AC5 hasta un cero
+C 0x4AC8 los puntos
+C 0x4ACE cinco cifras; la ultima, siempre un cero
+C 0x4AD1 al escribir
+C 0x4AD6 A, cuantas
+C 0x4AD9 los puntos por el tiempo
+C 0x4ADD el premio
+C 0x4AE1 los puntos
+C 0x4AE6 en decimal
+C 0x4AE9 los puntos del tiempo
+C 0x4AEA en decimal
+C 0x4AEE en decimal
+C 0x4AF1 y los del premio
+C 0x4AF2 en decimal
+C 0x4AF4 los puntos
+C 0x4AFA cinco cifras; la ultima, siempre un cero
+C 0x4AFD al escribir
+C 0x4B00 CONGRATULATIONS!
+C 0x4B06 hasta un cero
+C 0x4B09 PASSWORD
+C 0x4B0F hasta un cero
+C 0x4B12 el circuito
+C 0x4B15 por 4
+C 0x4B17 cuatro letras por circuito
+C 0x4B20 cuatro
+L 0x4B25 ultima_recta_p14
+C 0x4B29 A, en DE
+C 0x4B30 una detras de otra
+C 0x4B36 PUSH SPACE OR TRIGGER
+C 0x4B3C hasta un cero
+C 0x4B3F que suelte el boton
+C 0x4B40 ha soltado el boton
+L 0x4B43 ultima_recta_p15
+C 0x4B43 gas o freno
+C 0x4B4A ya lo ha soltado
+C 0x4B4B ha soltado el boton
+L 0x4B51 ultima_recta_p16
+C 0x4B51 ha soltado el boton
+C 0x4B54 no lo ha soltado
+C 0x4B58 el circuito
+C 0x4B5B el noveno?
+C 0x4B60 ocho, y vuelta a empezar
+L 0x4B62 ultima_recta_p17
+C 0x4B62 el circuito
+C 0x4B68 la ronda
+C 0x4B6B una ronda mas: el limite baja
+C 0x4B6C la ronda
+L 0x4B72 ultima_recta_p18
+C 0x4B72 del noveno, al primero
+L 0x4B75 tiempo_agotado
+C 0x4B75 como estaba
+C 0x4B7B el tiempo limite
+C 0x4B7E los segundos
+C 0x4B81 minutos y segundos
+C 0x4B84 lo que suena en cada voz
+C 0x4B8A que voces suenan, y cual lleva ruido
+C 0x4B8F TIME OVER
+C 0x4B92 en los sprites
+C 0x4B95 hasta un cero
+C 0x4B98 cuatro trozos
+L 0x4B9D tiempo_agotado_p1
+C 0x4B9D a esa altura
+C 0x4BA4 entre 2
+C 0x4BA7 por 2
+C 0x4BA9 por 16
+C 0x4BAD cada uno, mas a la derecha
+C 0x4BB4 por 4
+C 0x4BB6 su dibujo
+L 0x4BCC tiempo_agotado_p2
+C 0x4BCC en rojo
+C 0x4BCE los letreros del marcador
+C 0x4BD1 cinco letreros
+L 0x4BDC tiempo_agotado_p3
+C 0x4BDC y en blanco
+C 0x4BE1 40 lineas
+C 0x4BF5 los cuatro parpadean
+L 0x4BF7 tiempo_agotado_p4
+C 0x4BF7 un color por otro
+C 0x4C08 diez en la clasificacion
+C 0x4C0A los puntos
+C 0x4C0E los diez mejores puntos
+L 0x4C11 tiempo_agotado_p5
+C 0x4C11 los diez mejores puntos
+C 0x4C17 ha hecho mas?
+C 0x4C21 el puesto en que entra
+L 0x4C27 tiempo_agotado_p6
+C 0x4C27 que puesto
+C 0x4C2A el puesto en que entra
+C 0x4C31 los diez mejores puntos
+C 0x4C34 los diez mejores puntos
+C 0x4C38 por 2
+C 0x4C3C baja los puntos de los demas
+C 0x4C3F los diez mejores nombres
+C 0x4C42 los diez mejores nombres
+C 0x4C46 por 2
+C 0x4C48 por 4
+C 0x4C4E y sus nombres
+L 0x4C50 tiempo_agotado_p7
+C 0x4C50 los puntos
+C 0x4C59 el puesto en que entra
+C 0x4C5D por 2
+C 0x4C5F por 4
+C 0x4C63 0 veces
+C 0x4C65 los diez mejores nombres
+C 0x4C69 diez letras
+L 0x4C6B tiempo_agotado_p8
+C 0x4C6B un hueco
+L 0x4C70 tiempo_agotado_p9
+C 0x4C70 la clasificacion, y su nombre
+C 0x4C74 el puesto en que entra
+C 0x4C77 ha soltado el boton
+C 0x4C7A cuatro mil pasos
+L 0x4C7D tiempo_agotado_p10
+C 0x4C7E gas o freno
+C 0x4C85 ha soltado el boton
+L 0x4C88 tiempo_agotado_p11
+L 0x4C91 tiempo_agotado_p12
+C 0x4C91 ha soltado el boton
+C 0x4C94 no lo ha soltado
+L 0x4C9B portada con sus letras, y luego la clasificacion
+C 0x4C9B negro
+C 0x4CB0 los dibujos
+C 0x4CB3 donde se monta la carretera
+C 0x4CB6 tantas veces este, o tantos tal cual
+C 0x4CB9 donde se monta la carretera
+C 0x4CBF de ocho en ocho puntos
+C 0x4CC2 y los colores
+C 0x4CC5 donde se monta la carretera
+C 0x4CC8 tantas veces este, o tantos tal cual
+C 0x4CCB donde se monta la carretera
+C 0x4CD1 de ocho en ocho puntos
+C 0x4CD6 el color del caracter 64, linea 0
+C 0x4CD9 256 lineas
+C 0x4CDF ASCII HSP
+C 0x4CE5 hasta un cero
+C 0x4CEA el color del caracter 128, linea 0
+C 0x4CED 256 lineas
+C 0x4CF3 PRESENTS
+C 0x4CF9 hasta un cero
+C 0x4D01 768 lineas
+C 0x4D07 DESIGN K.YUKINAGA
+C 0x4D0D hasta un cero
+C 0x4D10 MUSIC T.SEKINO
+C 0x4D16 hasta un cero
+C 0x4D19 PROGRAM H.NISHIKAWA
+C 0x4D1F hasta un cero
+C 0x4D27 256 lineas
+C 0x4D2D (C)1986 ASCII CORP.
+C 0x4D33 hasta un cero
+C 0x4D3A el puesto en que entra
+C 0x4D3D ha soltado el boton
+C 0x4D40 diez mil pasos
+L 0x4D43 portada_p1
+C 0x4D44 gas o freno
+C 0x4D4A ya ha soltado el boton
+C 0x4D4B ha soltado el boton
+L 0x4D4E portada_p2
+C 0x4D4E mueve el azar mientras espera
+C 0x4D57 y, si entra, escribe su nombre
+L 0x4D5D portada_p3
+C 0x4D5E gas o freno
+C 0x4D64 ya ha soltado el boton
+C 0x4D65 ha soltado el boton
+L 0x4D68 portada_p4
+C 0x4D68 mueve el azar mientras espera
+C 0x4D71 la demostracion, en el primer circuito
+C 0x4D75 el tiempo limite
+C 0x4D7A el tiempo limite
+C 0x4D7F las vueltas que tiene
+C 0x4D83 el circuito
+C 0x4D86 con cambio automatico
+C 0x4D87 cambio automatico
+C 0x4D8A sin volver
+L 0x4D8E portada_p5
+C 0x4D8E ha soltado el boton
+C 0x4D91 no lo ha soltado
+L 0x4D96 portada_p6
+C 0x4D96 ha soltado el boton
+C 0x4D99 no lo ha soltado
+L 0x4D9E clasificacion y, si entra, escribe su nombre
+C 0x4DAF el color del caracter 96, linea 0
+C 0x4DB2 256 lineas
+C 0x4DBA el color del caracter 160, linea 0
+C 0x4DBD 256 lineas
+C 0x4DC5 el color del caracter 256, linea 0
+C 0x4DC8 256 lineas
+C 0x4DD0 el color del caracter 320, linea 0
+C 0x4DD3 2560 lineas
+C 0x4DD9 GAME OVER
+C 0x4DDF hasta un cero
+C 0x4DE2 YOUR SCORE
+C 0x4DE8 hasta un cero
+C 0x4DEB los puntos
+C 0x4DF1 cinco cifras; la ultima, siempre un cero
+C 0x4DF4 RANKING
+C 0x4DFA hasta un cero
+C 0x4DFD los diez mejores nombres
+C 0x4E00 los diez mejores puntos
+C 0x4E03 del primero al decimo
+L 0x4E05 clasificacion_p1
+C 0x4E0B el decimo lleva dos cifras
+C 0x4E16 A, en DE
+L 0x4E1C clasificacion_p2
+C 0x4E1C diez letras
+L 0x4E1F clasificacion_p3
+C 0x4E24 A, en DE
+C 0x4E29 una detras de otra
+C 0x4E3A cinco cifras; la ultima, siempre un cero
+C 0x4E42 ya estan los diez
+C 0x4E4A el puesto en que entra
+C 0x4E4D no entra
+C 0x4E4F ha entrado: en que fila
+C 0x4E51 por 2
+C 0x4E53 por 4
+C 0x4E59 los diez mejores nombres
+L 0x4E63 clasificacion_p4
+C 0x4E65 el cursor
+C 0x4E66 A, en DE
+L 0x4E6B clasificacion_p5
+C 0x4E6E RETURN
+C 0x4E73 atras
+C 0x4E78 un espacio
+C 0x4E7D un punto
+C 0x4E82 solo letras
+C 0x4E86 mayusculas o minusculas
+C 0x4E8A la misma
+L 0x4E92 clasificacion_p6
+C 0x4E94 ya estan las diez
+C 0x4E9D A, en DE
+C 0x4EA0 al escribir
+L 0x4EAC clasificacion_p7
+C 0x4EAC un hueco
+L 0x4EB0 clasificacion_p8
+C 0x4EB0 un punto
+L 0x4EB4 clasificacion_p9
+C 0x4EB5 ya esta en la primera
+C 0x4EBE A, en DE
+C 0x4EC7 una atras
+L 0x4ECD clasificacion_p10
+C 0x4ECF A, en DE
+L 0x4ED2 clasificacion_p11
+C 0x4ED5 un 1
+C 0x4ED7 A, en DE
+C 0x4EDD y un 0
+C 0x4EDF A, en DE
+L 0x4EE8 elige_el_cambio tres opciones
+C 0x4EF3 el color del caracter 256, linea 0
+C 0x4EF6 256 lineas
+C 0x4EFC SELECT TRANSMISSION
+C 0x4F02 hasta un cero
+C 0x4F07 el color del caracter 320, linea 0
+C 0x4F0A 256 lineas
+C 0x4F10 6 SPEED MANUAL
+C 0x4F16 hasta un cero
+C 0x4F19 A
+C 0x4F1E A, en DE
+C 0x4F23 el color del caracter 384, linea 0
+C 0x4F26 768 lineas
+C 0x4F2C 6 SPEED MANUAL
+C 0x4F32 hasta un cero
+C 0x4F35 B
+C 0x4F3A A, en DE
+C 0x4F3D 3 SPEED AUTOMATIC
+C 0x4F43 hasta un cero
+C 0x4F47 ha soltado el boton
+C 0x4F4A ha soltado la palanca
+C 0x4F4D lo guarda en los de repuesto
+L 0x4F51 elige_el_cambio_p1
+C 0x4F51 gas o freno
+C 0x4F59 ha soltado el boton
+L 0x4F5C elige_el_cambio_p2
+C 0x4F5C cursores o cualquier mando
+C 0x4F5F arriba
+C 0x4F63 abajo
+C 0x4F67 ya ha soltado la palanca
+C 0x4F69 ha soltado la palanca
+L 0x4F6E elige_el_cambio_p3
+C 0x4F6E ha soltado la palanca
+C 0x4F71 no la ha soltado
+C 0x4F75 ha soltado la palanca
+C 0x4F78 y lo recupera
+C 0x4F7A la de antes, en rojo
+C 0x4F7C A, cual; B, de que color
+C 0x4F81 de la ultima a la primera
+L 0x4F86 elige_el_cambio_p4
+C 0x4F87 la nueva, en blanco
+C 0x4F89 A, cual; B, de que color
+C 0x4F8D y lo recupera
+L 0x4F90 elige_el_cambio_p5
+C 0x4F90 ha soltado la palanca
+C 0x4F93 no la ha soltado
+C 0x4F97 ha soltado la palanca
+C 0x4F9A y lo recupera
+C 0x4F9C la de antes, en rojo
+C 0x4F9E A, cual; B, de que color
+C 0x4FA6 de la primera a la ultima
+L 0x4FAA elige_el_cambio_p6
+C 0x4FAA ha soltado el boton
+C 0x4FAD no lo ha soltado
+C 0x4FB1 y lo recupera
+C 0x4FB5 manual B
+C 0x4FBB automatico
+L 0x4FBF pinta_una_opcion A, cual; B, de que color
+C 0x4FBF por 2
+C 0x4FC3 la primera
+C 0x4FC8 256 lineas
+L 0x4FCE elige_el_circuito_y_la_clave ocho planos, y el teclado
+C 0x4FDD los planos
+C 0x4FE0 donde se monta la carretera
+C 0x4FE3 tantas veces este, o tantos tal cual
+C 0x4FE6 donde se monta la carretera
+C 0x4FEC de ocho en ocho puntos
+C 0x4FEF cuatro arriba
+L 0x4FF2 elige_el_circuito_y_la_clave_p1
+C 0x4FF8 A, en DE
+C 0x4FFD cada 56 puntos
+C 0x5005 y cuatro abajo
+L 0x5008 elige_el_circuito_y_la_clave_p2
+C 0x500E A, en DE
+C 0x5013 cada 56 puntos
+C 0x501D el color del caracter 128, linea 0
+C 0x5020 256 lineas
+C 0x5028 el color del caracter 224, linea 0
+C 0x502B 2560 lineas
+C 0x5033 el color del caracter 256, linea 0
+C 0x5036 2048 lineas
+C 0x5041 256 lineas
+C 0x504C 256 lineas
+C 0x5052 COURSE NO., LAP
+C 0x5058 hasta un cero
+C 0x505B PUSH SPACE OR TRIGGER
+C 0x5061 hasta un cero
+L 0x5067 elige_el_circuito_y_la_clave_p3
+C 0x5067 el circuito
+C 0x506A su numero
+C 0x506F A, en DE
+C 0x5072 los nueve circuitos
+C 0x5075 el circuito
+C 0x5078 por 2
+C 0x5086 la ronda
+L 0x508D elige_el_circuito_y_la_clave_p4
+C 0x508E cinco segundos menos por ronda
+C 0x5090 en decimal
+C 0x5096 nunca menos de un minuto
+L 0x509B elige_el_circuito_y_la_clave_p5
+C 0x509C de sesenta en sesenta
+C 0x509E en decimal
+L 0x509F elige_el_circuito_y_la_clave_p6
+L 0x50A2 elige_el_circuito_y_la_clave_p7
+C 0x50A2 el tiempo limite
+C 0x50A6 las vueltas que tiene
+C 0x50A9 las vueltas
+C 0x50AE A, en DE
+L 0x50B1 elige_el_circuito_y_la_clave_p8
+C 0x50B1 QUALIFY
+C 0x50B7 hasta un cero
+C 0x50BA el tiempo limite
+C 0x50C0 minutos y segundos
+C 0x50C3 el circuito
+C 0x50C6 el noveno no tiene plano
+C 0x50CA en que columna
+C 0x50CD por 8
+C 0x50D1 por 8
+C 0x50D4 donde empieza su marco
+C 0x50D7 el circuito
+C 0x50DA en que fila
+C 0x50DF puntos por segundo, o el plano que parpadea
+C 0x50E5 de uso vario
+L 0x50E8 elige_el_circuito_y_la_clave_p9
+C 0x50E9 ha soltado el boton
+L 0x50EC elige_el_circuito_y_la_clave_p10
+C 0x50EC parpadea su plano
+C 0x50EF gas o freno
+C 0x50F6 ya ha soltado el boton
+C 0x50F7 ha soltado el boton
+C 0x50FA por once, mas 171, y el registro R
+L 0x50FD elige_el_circuito_y_la_clave_p11
+C 0x50FD la fila 7 del teclado
+C 0x5102 ESC: a escribir la clave
+C 0x5108 el color del caracter 256, linea 0
+C 0x510B 2048 lineas
+C 0x5115 256 lineas
+C 0x511B PASSWORD
+C 0x5121 hasta un cero
+C 0x5129 A, en DE
+C 0x512C cuatro letras
+C 0x512E el mapa, 72 por 78
+L 0x5131 elige_el_circuito_y_la_clave_p12
+C 0x5134 solo letras
+C 0x5139 mayusculas o minusculas
+C 0x513E la misma
+C 0x514A al escribir
+C 0x514F claves
+C 0x5152 nueve claves
+L 0x5154 elige_el_circuito_y_la_clave_p13
+C 0x5154 lo guarda en los de repuesto
+C 0x5155 cuatro letras
+C 0x5158 el mapa, 72 por 78
+L 0x515B elige_el_circuito_y_la_clave_p14
+C 0x515C igual?
+C 0x515F no es esta
+L 0x5161 elige_el_circuito_y_la_clave_p15
+C 0x5169 y lo recupera
+C 0x516A la siguiente
+L 0x5170 elige_el_circuito_y_la_clave_p16
+C 0x5170 y lo recupera
+C 0x5172 que circuito abre
+C 0x5175 el circuito
+C 0x5178 HNKY: el noveno
+C 0x517C NOON: el primero, con una ronda mas
+C 0x5182 el circuito
+C 0x5185 la ronda
+C 0x5188 la ronda
+L 0x518C elige_el_circuito_y_la_clave_p17
+C 0x518C ha soltado el boton
+C 0x518F no lo ha soltado
+L 0x5194 elige_el_circuito_y_la_clave_p18
+C 0x5194 el noveno
+C 0x5195 el circuito
+L 0x519B parpadea_el_plano el del circuito elegido
+C 0x519B el circuito
+C 0x519E el noveno no tiene
+C 0x51A1 cuatro filas
+C 0x51A3 puntos por segundo, o el plano que parpadea
+L 0x51A6 parpadea_el_plano_p1
+C 0x51A7 de uso vario
+C 0x51AA siete caracteres
+C 0x51B4 de uso vario
+C 0x51B7 de uso vario
+C 0x51B9 cada 48 pasos
+C 0x51BD un color por otro
+L 0x51C1 monta_la_salida el marcador y el semaforo
+C 0x51D0 el color del cielo
+C 0x51D3 el color del caracter 0, linea 0
+C 0x51D6 2048 lineas
+C 0x51DC el color de la pista contra la hierba
+C 0x51DF el color del caracter 256, linea 0
+C 0x51E2 2048 lineas
+C 0x51E8 el manillar y el marcador
+C 0x51EB donde se monta la carretera
+C 0x51EE tantas veces este, o tantos tal cual
+C 0x51F1 donde se monta la carretera
+C 0x51F7 de ocho en ocho puntos
+C 0x51FA y sus colores
+C 0x51FD donde se monta la carretera
+C 0x5200 tantas veces este, o tantos tal cual
+C 0x5203 donde se monta la carretera
+C 0x5209 de ocho en ocho puntos
+C 0x520C las curvas del circuito, una por trozo
+C 0x520F el desvio de cada linea, suma de sumas
+C 0x5212 donde va la moto, de lado a lado
+C 0x5216 C puntos entre 64 lineas
+C 0x521C 256 caracteres, punto a punto
+C 0x521F donde se monta la carretera
+C 0x5225 256 caracteres
+C 0x522B los carteles, en recto
+C 0x522E y mira si se ha chocado con uno
+C 0x5234 segun las curvas
+C 0x5237 las vueltas que tiene
+C 0x523D A, en DE
+C 0x5240 en kilometros por hora
+C 0x5243 minutos y segundos
+C 0x5246 cambio automatico
+C 0x5249 con cambio manual
+C 0x524D una A: automatico
+C 0x5252 A, en DE
+L 0x5255 monta_la_salida_p1
+C 0x5255 una cifra
+C 0x5258 los dos puntos del reloj
+C 0x525D A, en DE
+C 0x5265 40 lineas
+C 0x5270 24 lineas
+C 0x527B 16 lineas
+C 0x5286 8 lineas
+C 0x528C el semaforo
+C 0x5292 32 bytes
+C 0x529B los dos sprites, a los lados
+C 0x52CC el color del caracter 387, linea 0
+C 0x52CF la luz roja
+C 0x52D1 8 lineas
+C 0x52DA 8 lineas
+C 0x52E3 8 lineas
+C 0x52E9 el color del caracter 412, linea 0
+C 0x52EE 8 lineas
+C 0x52F7 8 lineas
+C 0x5300 8 lineas
+C 0x5306 START
+C 0x530C hasta un cero
+C 0x531E su dibujo
+C 0x5337 su dibujo
+C 0x535C una aguja en dos sprites
+C 0x5362 un rato
+L 0x5365 monta_la_salida_p2
+C 0x536A se empieza una partida
+C 0x536D es la demostracion
+C 0x5370 juega una persona
+C 0x5374 tono de la voz B, parte fina
+C 0x5376 un pitido
+C 0x5381 volumen de la voz B
+C 0x5383 que se apague solo
+C 0x539B lo que suena en cada voz
+C 0x539E con la voz B
+C 0x53A0 lo que suena en cada voz
+C 0x53A4 que voces suenan, y cual lleva ruido
+L 0x53A9 monta_la_salida_p3
+C 0x53AC se empieza una partida
+C 0x53AF el color del caracter 387, linea 0
+C 0x53B4 8 lineas
+C 0x53BB la segunda luz
+C 0x53BD 8 lineas
+C 0x53C3 el color del caracter 412, linea 0
+C 0x53C8 8 lineas
+C 0x53D1 8 lineas
+C 0x53DA se empieza una partida
+C 0x53DD el color del caracter 419, linea 0
+C 0x53E2 8 lineas
+C 0x53E9 y la verde
+C 0x53EB 8 lineas
+C 0x53F1 el color del caracter 444, linea 0
+C 0x53F6 8 lineas
+C 0x53FF 8 lineas
+C 0x5405 es la demostracion
+C 0x5408 juega una persona
+C 0x540C tono de la voz B, parte fina
+C 0x540E el pitido, mas agudo
+C 0x5419 volumen de la voz B
+C 0x541B que se apague solo
+C 0x5433 lo que suena en cada voz
+C 0x5437 que voces suenan, y cual lleva ruido
+L 0x543C suelta_la_salida
+C 0x543F quita START
+C 0x5446 fuera de la pantalla
+C 0x544D fuera de la pantalla
+C 0x5452 es la demostracion
+C 0x5455 juega una persona
+C 0x5459 cada tres interrupciones
+C 0x545B cada cuanto toca la musica
+C 0x5460 lo que falta para la nota
+C 0x5463 la musica de la carrera
+C 0x5466 la musica de la carrera
+C 0x546B lo que le queda a la nota
+C 0x546E reloj y musica
+L 0x5471 suelta_la_salida_p1
+C 0x5471 el motor ya se puede acelerar
+C 0x5477 hasta que arranque
+C 0x547E 1, derecha; FFh, izquierda; y mira las teclas
+L 0x5485 suelta_la_salida_p2
+C 0x5485 el color del caracter 387, linea 0
+C 0x5488 el color de la pista contra la hierba
+C 0x548B 8 lineas
+C 0x5492 el color de la pista contra la hierba
+C 0x5495 8 lineas
+C 0x549C el color de la pista contra la hierba
+C 0x549F 8 lineas
+C 0x54A5 el color del caracter 412, linea 0
+C 0x54A8 el color de la pista contra la hierba
+C 0x54AB 8 lineas
+C 0x54B2 el color de la pista contra la hierba
+C 0x54B5 8 lineas
+C 0x54BC el color de la pista contra la hierba
+C 0x54BF 8 lineas
+C 0x54C8 quita el semaforo
+C 0x54CF fuera de la pantalla
+L 0x54D4 suelta_la_salida_p3
+C 0x54D7 los segundos
+C 0x54DA la demostracion espera
+L 0x54DD suelta_la_salida_p4
+C 0x54DE minutos y segundos
+C 0x54E1 gas o freno
+L 0x54E9 suelta_la_salida_p5
+L 0x54F1 pausa_corta
+C 0x54F1 cuatro
+L 0x54F3 pausa A, cuantas
+L 0x54F5 pausa_p1
+C 0x54F5 256 por 256
+L 0x54F7 pausa_p2
+C 0x54FD A, cuantas
+L 0x5500 si_tocan_en_la_demostracion se empieza una partida
+C 0x5500 gas o freno
+C 0x5505 es la demostracion
+C 0x5508 juega una persona
+B 0x550D ===== LA MUSICA Y EL RELOJ =====
+L 0x550D interrupcion_de_la_meta tres voces con las mismas duraciones
+C 0x5510 lo que falta para la nota
+C 0x5513 toca?
+C 0x5514 lo que falta para la nota
+C 0x551A cada cuanto toca la musica
+C 0x551D lo que falta para la nota
+C 0x5520 lo que le queda a la nota
+C 0x5523 aun dura la nota
+C 0x5527 la voz A
+C 0x552D el final
+C 0x5531 lo que dura
+C 0x5534 la voz A
+C 0x5538 un silencio
+C 0x553F los periodos van entre cuatro
+C 0x5541 la voz A
+C 0x554C la voz B
+C 0x5552 la voz B
+C 0x5559 por 4
+C 0x555B la voz B
+C 0x5566 la voz C
+C 0x556C la voz C
+C 0x5573 los periodos van entre cuatro
+C 0x5575 la voz C
+C 0x5580 forma de la envolvente
+L 0x5589 interrupcion_de_la_meta_p1
+C 0x5589 que voces suenan, y cual lleva ruido
+L 0x558E interrupcion_de_la_meta_p2
+C 0x5591 el gancho que habia
+L 0x5595 interrupcion_de_la_meta_p3
+C 0x5595 las tres, calladas
+L 0x559A interrupcion_de_la_portada tres voces, cada una a su aire
+C 0x559B los cuadros de cada segundo
+C 0x559F los cuadros de cada segundo
+C 0x55A2 sesenta cuadros
+C 0x55A7 los cuadros de cada segundo
+C 0x55AA los segundos
+C 0x55AD un segundo
+C 0x55AF en decimal
+C 0x55B0 los segundos
+C 0x55B3 sesenta
+C 0x55B8 los segundos
+C 0x55BB los minutos
+C 0x55BE un minuto
+C 0x55C0 en decimal
+C 0x55C1 los minutos
+L 0x55C4 interrupcion_de_la_portada_p1
+C 0x55C6 lo que falta para la nota
+C 0x55C9 toca?
+C 0x55CA lo que falta para la nota
+C 0x55D0 cada cuanto toca la musica
+C 0x55D3 lo que falta para la nota
+C 0x55D6 lo que le queda a la A
+C 0x55D9 aun dura la nota de la A
+L 0x55DD interrupcion_de_la_portada_p2
+C 0x55DD la voz A
+L 0x55E1 interrupcion_de_la_portada_p3
+C 0x55E3 cambia la caida, o se acaba
+C 0x55EE lo que tarda en apagarse
+C 0x55FA lo que le queda a la A
+L 0x55FF interrupcion_de_la_portada_p4
+C 0x55FF lo que dura
+C 0x5602 la voz A
+C 0x5606 un silencio
+C 0x560D los periodos van entre cuatro
+C 0x560F la voz A
+C 0x5619 lo que suena en cada voz
+C 0x561C que suene
+L 0x561E interrupcion_de_la_portada_p5
+C 0x561E lo que suena en cada voz
+C 0x5621 otra vez desde arriba
+L 0x5628 interrupcion_de_la_portada_p6
+C 0x5628 lo que le queda a la B
+C 0x562B aun dura la nota de la B
+C 0x562F la voz B
+C 0x5638 la voz B
+C 0x563C un silencio
+C 0x5643 por 4
+C 0x5645 la voz B
+C 0x5650 lo que suena en cada voz
+C 0x5653 que suene
+L 0x5655 interrupcion_de_la_portada_p7
+C 0x5655 lo que suena en cada voz
+C 0x5658 otra vez desde arriba
+L 0x565F interrupcion_de_la_portada_p8
+C 0x565F lo que le queda a la C
+C 0x5662 aun dura la nota de la C
+C 0x5666 la voz C
+C 0x566F la voz C
+C 0x5673 un silencio
+C 0x567A los periodos van entre cuatro
+C 0x567C la voz C
+C 0x5687 lo que suena en cada voz
+C 0x568A que suene
+L 0x568C interrupcion_de_la_portada_p9
+C 0x568C lo que suena en cada voz
+C 0x568F otra vez desde arriba
+L 0x5696 interrupcion_de_la_portada_p10
+C 0x5696 lo que suena en cada voz
+C 0x569A que voces suenan, y cual lleva ruido
+L 0x569F interrupcion_de_la_portada_p11
+C 0x56A2 el gancho que habia
+L 0x56A6 interrupcion_de_la_portada_p12
+C 0x56A6 lo que suena en cada voz
+C 0x56A9 la A, callada
+L 0x56AE interrupcion_de_la_portada_p13
+C 0x56AE lo que suena en cada voz
+C 0x56B1 la B, callada
+L 0x56B6 interrupcion_de_la_portada_p14
+C 0x56B6 lo que suena en cada voz
+C 0x56B9 la C, callada
+L 0x56BE interrupcion_de_la_portada_p15
+C 0x56BE el trozo que se repite
+C 0x56C1 la voz A
+C 0x56C4 el de la B
+C 0x56C7 la voz B
+C 0x56CA y el de la C
+C 0x56CD la voz C
+C 0x56D0 lo que le queda a la A
+L 0x56D6 musica_de_la_portada desde el principio
+C 0x56D9 cada tres interrupciones
+C 0x56DB cada cuanto toca la musica
+C 0x56DE lo que falta para la nota
+C 0x56E1 la voz A
+C 0x56E4 la voz A
+C 0x56E7 la voz B
+C 0x56EA la voz B
+C 0x56ED la voz C
+C 0x56F0 la voz C
+C 0x56F5 lo que le queda a la A
+C 0x56F8 lo que le queda a la B
+C 0x56FB lo que le queda a la C
+C 0x56FE calladas
+C 0x5700 lo que suena en cada voz
+C 0x5704 que voces suenan, y cual lleva ruido
+C 0x570A las tres, con caida
+C 0x5717 la musica a tres voces
+B 0x571A ===== EL MOTOR =====
+L 0x571A mueve_el_motor con acarreo, se acabo el tiempo
+C 0x571A ha acabado
+C 0x571D ya ha llegado a la meta?
+C 0x5721 el motor ya no acelera
+C 0x5724 el motor acelera
+C 0x5728 la velocidad
+C 0x572B parada
+C 0x572C parada del todo
+L 0x572E mueve_el_motor_p1
+C 0x572E sin gas
+L 0x5734 mueve_el_motor_p2
+C 0x5734 lo que queda para levantarse
+C 0x5737 levantandose de una caida?
+C 0x573B un paso menos
+C 0x573C lo que queda para levantarse
+L 0x5741 mueve_el_motor_p3
+L 0x5744 mueve_el_motor_p4
+C 0x5744 cambia de marcha
+L 0x5747 mueve_el_motor_p5
+C 0x5747 minutos y segundos
+C 0x574A en kilometros por hora
+C 0x574D una aguja en dos sprites
+C 0x5750 las vueltas del motor
+C 0x5753 pasada de vueltas?
+C 0x5758 pasada de vueltas
+C 0x575F una vez cada vez que se pasa
+C 0x5760 pasada de vueltas
+C 0x5763 cuantas veces se ha pasado de vueltas
+C 0x5766 una mas
+C 0x5768 en decimal
+C 0x576B cuantas veces se ha pasado de vueltas
+L 0x576E mueve_el_motor_p6
+C 0x576E los segundos
+C 0x5772 el tiempo limite
+C 0x5776 queda tiempo?
+C 0x5779 el tiempo limite
+C 0x577C los segundos
+C 0x577F con acarreo
+C 0x5781 ha acabado
+L 0x5785 mueve_el_motor_p7
+C 0x5785 ya no esta pasada
+C 0x5786 pasada de vueltas
+L 0x578C acelera_o_frena
+C 0x578C lo que queda del cambio
+C 0x578F no esta cambiando
+C 0x5790 a mitad de un cambio, no
+C 0x5791 es la demostracion
+C 0x5794 juega una persona
+C 0x5795 cuanto sube depende de las vueltas
+C 0x5798 el freno?
+C 0x579C cinco por paso
+C 0x579F el gas?
+C 0x57A3 cuanto sube depende de las vueltas
+C 0x57A6 cuanto mas larga, menos
+C 0x57AC sin gas, el motor retiene
+L 0x57BF acelera_o_frena_p1
+C 0x57BF las vueltas del motor
+C 0x57C5 las vueltas, por diecisiete
+C 0x57CC con lo que se lleva
+C 0x57CF cuanto mas larga, menos
+C 0x57D2 no cabe
+C 0x57D9 entre la marcha: la velocidad
+C 0x57DC la velocidad
+L 0x57E0 acelera_o_frena_p2
+C 0x57E0 el tope
+C 0x57E2 la velocidad
+L 0x57E6 frena cinco por paso
+C 0x57E6 la velocidad
+C 0x57E9 cinco menos
+L 0x57EF frena_p1
+C 0x57EF la velocidad
+L 0x57F2 vueltas_segun_la_velocidad al cambiar o al frenar
+C 0x57F2 la velocidad
+C 0x57F6 cuanto mas larga, menos
+C 0x57F9 la velocidad por la marcha
+C 0x57FC entre diecisiete
+C 0x5805 HL entre A; el resultado, en A
+C 0x5808 las vueltas del motor
+L 0x580C vueltas_segun_la_velocidad_p1
+C 0x580C el tope
+C 0x580E las vueltas del motor
+L 0x5812 con_gas cuanto sube depende de las vueltas
+C 0x5812 la curva de potencia
+C 0x5816 cuanto mas larga, menos
+C 0x5819 HL = H por A
+C 0x581C por dos
+C 0x5823 las vueltas del motor, la parte fina
+C 0x5826 la parte fina
+C 0x5827 las vueltas del motor, la parte fina
+C 0x582A las vueltas del motor
+C 0x582D y las vueltas
+L 0x5831 con_gas_p1
+C 0x5831 el tope
+L 0x5833 con_gas_p2
+C 0x5833 las vueltas del motor
+L 0x5839 desarrollo_de_la_marcha cuanto mas larga, menos
+C 0x5839 cambio automatico
+C 0x583C automatico?
+C 0x583D la marcha
+C 0x5842 de la cuarta a la sexta
+C 0x5847 la segunda
+C 0x5849 26
+C 0x584C la tercera, 18
+C 0x584F la primera, 40
+L 0x5852 desarrollo_de_la_marcha_p1
+C 0x5852 la quinta
+C 0x5854 10
+C 0x5857 la sexta, 8
+C 0x585A la cuarta, 13
+L 0x585D desarrollo_de_la_marcha_p2
+C 0x585D la segunda del automatico
+C 0x585F 15
+C 0x5862 la tercera, 9
+C 0x5865 la primera, 26
+L 0x5868 fuerza_del_motor la curva de potencia
+C 0x5868 la marcha
+C 0x586B la primera tiene otra
+C 0x586C las vueltas del motor
+C 0x5872 pocas vueltas
+C 0x5877 algo mas
+C 0x587C en lo bueno
+L 0x5881 fuerza_del_motor_p1
+C 0x5881 lo mejor
+C 0x5886 empieza a bajar
+C 0x588B pasada
+C 0x5892 cuanto mas larga, menos
+C 0x5895 HL = H por A
+C 0x5898 HL por 2
+L 0x589C fuerza_del_motor_p2
+C 0x589C las vueltas del motor, la parte fina
+C 0x589F la parte fina
+C 0x58A0 las vueltas del motor, la parte fina
+L 0x58A3 fuerza_del_motor_p3
+C 0x58A3 las vueltas del motor
+C 0x58A6 y las vueltas: el motor frena
+L 0x58AB fuerza_del_motor_p4
+C 0x58AB las vueltas del motor
+C 0x58AE ya no acelera
+L 0x58B2 fuerza_del_motor_p5
+C 0x58B8 de 3 a 5
+L 0x58BB fuerza_del_motor_p6
+C 0x58C2 de 5 a 9
+L 0x58C5 fuerza_del_motor_p7
+C 0x58C5 de 8 a 31
+L 0x58C8 fuerza_del_motor_p8
+C 0x58CA por 2
+C 0x58CC de 30 a 16
+L 0x58D0 fuerza_del_motor_p9
+C 0x58D1 de 15 a 0
+L 0x58D5 fuerza_del_motor_p10
+C 0x58D5 por encima, retiene
+L 0x58DD fuerza_del_motor_p11
+C 0x58DD en primera
+C 0x58E2 en primera
+C 0x58E7 entre 2
+C 0x58E9 de 16 a 32
+L 0x58EC fuerza_del_motor_p12
+C 0x58F1 de 8 a 16
+L 0x58F4 multiplica HL = H por A
+C 0x58F4 A, en DE
+C 0x58F8 ocho bits
+L 0x58FA multiplica_p1
+C 0x58FA por 2
+C 0x58FD suma
+L 0x58FE multiplica_p2
+L 0x5901 divide HL entre A; el resultado, en A
+C 0x5902 ocho bits
+L 0x5905 divide_p1
+C 0x590A cabe?
+L 0x590D divide_p2
+C 0x590D lo quita
+L 0x5910 divide_p3
+C 0x5910 un uno en el resultado
+L 0x5917 cambia_de_marcha con la palanca, arriba o abajo
+C 0x5917 lo que queda del cambio
+C 0x591A a mitad de un cambio?
+C 0x591E cambio automatico
+C 0x5921 automatico?
+C 0x5922 tres marchas, segun la velocidad
+C 0x5925 cambio manual B
+C 0x5928 manual B: al reves
+C 0x5929 manual B: hacia ti, sube
+C 0x592C cursores o cualquier mando
+C 0x5933 hacia arriba
+C 0x593B hacia los lados no
+L 0x5943 cambia_de_marcha_p1
+C 0x5943 ha soltado la palanca
+C 0x5946 hay que soltar antes
+C 0x5949 ha soltado la palanca
+C 0x594C la marcha
+C 0x594F una mas
+C 0x5950 seis
+C 0x5953 la marcha
+C 0x5956 la cifra
+C 0x5959 la barra, o el boton de cualquier mando
+C 0x5960 las vueltas del motor
+C 0x5963 las vueltas antes de cambiar
+C 0x5966 en el cambio se suben las vueltas
+C 0x596B FFh: si
+L 0x596D cambia_de_marcha_p2
+C 0x596D las vueltas a mitad del cambio
+C 0x5970 la velocidad
+C 0x5973 la velocidad antes de cambiar
+C 0x5976 al cambiar o al frenar
+C 0x5979 las vueltas del motor
+C 0x597C y luego bajan
+C 0x5980 FFh: si
+L 0x5982 cambia_de_marcha_p3
+C 0x5982 las vueltas despues de cambiar
+C 0x5985 las vueltas del motor
+C 0x598B la velocidad
+C 0x598E la velocidad despues de cambiar
+L 0x5991 cambia_de_marcha_p4
+C 0x5991 cuatro pasos
+L 0x5993 cambia_de_marcha_p5
+C 0x5993 uno menos
+C 0x5994 lo que queda del cambio
+C 0x599A el segundo
+C 0x59A2 las vueltas antes de cambiar
+C 0x59A6 las vueltas a mitad del cambio
+C 0x59AA la mitad del camino
+C 0x59AB las vueltas del motor
+C 0x59AE la velocidad antes de cambiar
+C 0x59B2 la velocidad despues de cambiar
+C 0x59B6 un cuarto
+C 0x59BB la velocidad
+L 0x59BF cambia_de_marcha_p6
+C 0x59BF las vueltas a mitad del cambio
+C 0x59C2 las vueltas del motor
+C 0x59C5 la velocidad antes de cambiar
+C 0x59C9 la velocidad despues de cambiar
+C 0x59CD la mitad del camino
+C 0x59CE la velocidad
+L 0x59D2 cambia_de_marcha_p7
+C 0x59D2 las vueltas a mitad del cambio
+C 0x59D6 las vueltas despues de cambiar
+C 0x59DA la mitad del camino
+C 0x59DB las vueltas del motor
+C 0x59DE la velocidad despues de cambiar
+C 0x59E2 la velocidad antes de cambiar
+C 0x59E6 un cuarto
+C 0x59EB la velocidad
+L 0x59EF cambia_de_marcha_p8
+C 0x59EF las vueltas despues de cambiar
+C 0x59F2 las vueltas del final
+C 0x59F5 la velocidad despues de cambiar
+C 0x59F8 y la velocidad
+L 0x59FC cambia_de_marcha_p9
+C 0x59FC ya ha soltado la palanca
+C 0x59FE ha soltado la palanca
+L 0x5A02 cambia_de_marcha_p10
+C 0x5A02 la velocidad
+C 0x5A05 la velocidad antes de cambiar
+C 0x5A08 la velocidad despues de cambiar
+C 0x5A0B las vueltas del motor
+C 0x5A0E las vueltas antes de cambiar
+C 0x5A11 las vueltas de la marcha nueva
+C 0x5A14 las vueltas del motor
+C 0x5A17 las vueltas despues de cambiar
+L 0x5A1A cambia_de_marcha_p11
+C 0x5A1B las vueltas antes de cambiar
+C 0x5A1F entre 2
+C 0x5A20 las vueltas a mitad del cambio
+L 0x5A26 cambia_de_marcha_p12
+C 0x5A26 ha soltado la palanca
+C 0x5A29 hay que soltar antes
+C 0x5A2C ha soltado la palanca
+C 0x5A2F la marcha
+C 0x5A32 una menos
+C 0x5A34 la marcha
+C 0x5A37 la cifra
+C 0x5A3A la barra, o el boton de cualquier mando
+C 0x5A41 la velocidad
+C 0x5A44 la velocidad antes de cambiar
+C 0x5A47 las vueltas del motor
+C 0x5A4A las vueltas antes de cambiar
+C 0x5A4D al cambiar o al frenar
+C 0x5A50 las vueltas del motor
+C 0x5A54 las vueltas antes de cambiar
+C 0x5A58 entre 2
+C 0x5A59 las vueltas despues de cambiar
+C 0x5A5C las vueltas del motor
+C 0x5A5F y la velocidad que toca
+C 0x5A62 la velocidad
+C 0x5A65 la velocidad despues de cambiar
+C 0x5A68 las vueltas despues de cambiar
+L 0x5A6E pinta_la_marcha una cifra
+C 0x5A6E cambio automatico
+C 0x5A71 con cambio manual
+C 0x5A72 en el automatico hay una A
+C 0x5A73 la marcha
+C 0x5A79 A, en DE
+L 0x5A7C cambia_al_reves manual B: hacia ti, sube
+C 0x5A7C cursores o cualquier mando
+C 0x5A83 hacia arriba: baja
+C 0x5A8B hacia los lados no
+L 0x5A96 cambio_automatico tres marchas, segun la velocidad
+C 0x5A96 la marcha
+C 0x5A99 en cual va?
+C 0x5AA1 la velocidad
+C 0x5AA4 por debajo de eso, a segunda
+L 0x5AA7 cambio_automatico_p1
+C 0x5AA7 segunda
+C 0x5AA9 la marcha
+L 0x5AAF cambio_automatico_p2
+C 0x5AAF la velocidad
+C 0x5AB2 a segunda
+L 0x5AB8 cambio_automatico_p3
+C 0x5AB8 la velocidad
+C 0x5ABB a primera
+C 0x5ABF a tercera
+C 0x5AC2 tercera
+C 0x5AC4 la marcha
+L 0x5ACA cambio_automatico_p4
+C 0x5ACA primera
+C 0x5ACC la marcha
+L 0x5AD2 cuentavueltas una aguja en dos sprites
+C 0x5AD2 las vueltas del motor
+C 0x5AD5 lo mas bajo
+C 0x5ADA ahi se queda
+L 0x5ADC cuentavueltas_p1
+C 0x5ADC lo mas alto
+C 0x5AE1 ahi se queda
+L 0x5AE3 cuentavueltas_p2
+C 0x5AE5 cada cuatro, un dibujo
+C 0x5AE9 pasada: tiembla
+C 0x5AEB uno de cada dos dibujos
+C 0x5AEF 32 bytes por dibujo
+C 0x5AF5 por 4
+C 0x5AF7 las agujas
+C 0x5AFF 32 bytes
+C 0x5B0A en que cuarto de la esfera
+C 0x5B0F el segundo
+C 0x5B14 el tercero
+L 0x5B24 cuentavueltas_p3
+C 0x5B24 abajo a la derecha
+L 0x5B2F cuentavueltas_p4
+C 0x5B2F abajo a la izquierda
+L 0x5B34 cuentavueltas_p5
+C 0x5B34 arriba
+L 0x5B36 cuentavueltas_p6
+C 0x5B3A a la izquierda
+L 0x5B3C cuentavueltas_p7
+C 0x5B3F lo que queda para levantarse
+C 0x5B42 en pie
+L 0x5B44 ruido_del_motor mas agudo con las vueltas
+C 0x5B44 es la demostracion
+C 0x5B47 juega una persona
+C 0x5B49 las vueltas del motor
+C 0x5B4E las vueltas del motor, la parte fina
+C 0x5B54 un dieciseisavo
+C 0x5B64 menos lo otro
+C 0x5B67 el tono mas grave
+C 0x5B6F sin pasarse
+L 0x5B72 ruido_del_motor_p1
+C 0x5B72 el mas agudo
+C 0x5B80 la voz A
+C 0x5B82 casi a tope
+C 0x5B87 lo que suena en cada voz
+C 0x5B8A que suene
+C 0x5B8C lo que suena en cada voz
+C 0x5B90 que voces suenan, y cual lleva ruido
+C 0x5B95 los pitidos de vuelta nueva
+C 0x5B98 pitido de vuelta nueva?
+C 0x5B9C los pitidos de vuelta nueva
+C 0x5B9F uno si y otro no
+C 0x5BA2 tono de la voz B, parte fina
+C 0x5BA4 agudo
+C 0x5BAF volumen de la voz B
+C 0x5BB1 a tope
+C 0x5BB6 lo que suena en cada voz
+C 0x5BB9 con la voz B
+L 0x5BBB ruido_del_motor_p2
+C 0x5BBB lo que suena en cada voz
+C 0x5BBF que voces suenan, y cual lleva ruido
+L 0x5BC4 ruido_del_motor_p3
+C 0x5BC4 lo que suena en cada voz
+C 0x5BC7 la voz B, callada
+L 0x5BCB ruido_del_motor_p4
+C 0x5BCB la rueda chirria
+C 0x5BCE derrapa?
+C 0x5BD0 la velocidad
+C 0x5BD3 parada
+C 0x5BD4 mas agudo con las vueltas
+C 0x5BD7 es la demostracion
+C 0x5BDA juega una persona
+C 0x5BDC tono de la voz B, parte fina
+C 0x5BDE un chirrido
+C 0x5BE9 lo que suena en cada voz
+C 0x5BEC con la voz B
+C 0x5BEE lo que suena en cada voz
+C 0x5BF2 que voces suenan, y cual lleva ruido
+C 0x5BF7 volumen de la voz B
+C 0x5C00 corto
+C 0x5C0C repetido
+L 0x5C11 tiembla_la_aguja uno de cada dos dibujos
+C 0x5C12 al azar
+L 0x5C1B velocimetro en kilometros por hora
+C 0x5C1B la velocidad
+C 0x5C1F la velocidad, y tres dieciseisavos mas
+C 0x5C25 la mitad
+C 0x5C2E pasa de 256
+L 0x5C32 velocimetro_p1
+C 0x5C32 las centenas
+C 0x5C3A lo guarda en los de repuesto
+C 0x5C40 A, en DE
+C 0x5C45 y lo recupera
+L 0x5C46 velocimetro_p2
+C 0x5C46 las decenas
+C 0x5C4E y lo recupera
+C 0x5C54 A, en DE
+C 0x5C57 y lo recupera
+L 0x5C5B pinta_una_cifra A, en DE
+C 0x5C5B por 8
+C 0x5C61 las del marcador
+C 0x5C64 el que toca
+L 0x5C6B vueltas_que_quedan
+C 0x5C6E las vueltas que quedan
+C 0x5C71 A, en DE
+L 0x5C74 hacia_donde 1, derecha; FFh, izquierda; y mira las teclas
+C 0x5C74 es la demostracion
+C 0x5C77 en la demostracion, sola
+C 0x5C7B CTRL y STOP?
+C 0x5C80 la fila de ESC
+C 0x5C85 para?
+C 0x5C87 hasta que se pulse ESC otra vez
+L 0x5C89 hacia_donde_p1
+C 0x5C89 lo que queda para levantarse
+C 0x5C8C levantandose de una caida?
+L 0x5C92 hacia_donde_p2
+C 0x5C92 cursores o cualquier mando
+C 0x5C95 izquierda, de 6 a 8
+C 0x5C9C derecha, de 3 a 5
+L 0x5CA3 hacia_donde_p3
+C 0x5CA3 a la izquierda
+L 0x5CA6 hacia_donde_p4
+C 0x5CA6 a la derecha
+L 0x5CA9 hacia_donde_p5
+C 0x5CA9 como estaba
+C 0x5CAC todo callado
+C 0x5CAE lo que suena en cada voz
+C 0x5CB4 y a la portada
+L 0x5CBB pausa_del_juego hasta que se pulse ESC otra vez
+C 0x5CBB como estaba
+C 0x5CBE que voces suenan, y cual lleva ruido
+C 0x5CC0 todo callado
+L 0x5CC8 pausa_del_juego_p1
+C 0x5CC8 la fila 7 del teclado
+C 0x5CCD que la suelte
+L 0x5CD1 pausa_del_juego_p2
+C 0x5CD6 la fila 7 del teclado
+C 0x5CDB que la apriete
+C 0x5CDF lo que suena en cada voz
+C 0x5CE2 reloj y musica
+L 0x5CE8 pausa_del_juego_p3
+C 0x5CE8 gas o freno
+C 0x5CF0 por que trozo del circuito va
+C 0x5CF3 cuatro trozos mas alla
+C 0x5CF9 por 2
+C 0x5CFB hacia donde va la curva
+C 0x5CFC por 2
+L 0x5CFF pausa_del_juego_p4
+C 0x5CFF alguien ha pulsado: a jugar
+L 0x5D06 gas la barra, o el boton de cualquier mando
+C 0x5D06 el espacio
+C 0x5D0D el boton de la palanca 1
+L 0x5D19 freno SHIFT, o el segundo boton
+C 0x5D19 la fila 6 del teclado
+C 0x5D1E GRAPH
+L 0x5D2F freno_p1
+C 0x5D2F si
+L 0x5D32 cualquier_boton gas o freno
+C 0x5D32 la barra, o el boton de cualquier mando
+C 0x5D37 SHIFT, o el segundo boton
+L 0x5D3A palanca cursores o cualquier mando
+B 0x5D4D ===== UN PASO MAS =====
+L 0x5D4D avanza_por_el_circuito curvas, arcen y vueltas
+C 0x5D4E lo que queda de resbalar
+C 0x5D51 resbala un paso menos
+C 0x5D55 lo que queda de resbalar
+L 0x5D58 avanza_por_el_circuito_p1
+C 0x5D58 la velocidad
+C 0x5D5C lo que falta para el trozo siguiente
+C 0x5D5F lo que falta para el trozo siguiente
+C 0x5D60 lo que falta para el trozo siguiente
+C 0x5D66 sin chirrido
+C 0x5D67 la rueda chirria
+L 0x5D6A avanza_por_el_circuito_p2
+C 0x5D6A donde va la moto, de lado a lado
+C 0x5D6D se mueve de lado
+C 0x5D6E donde va la moto, de lado a lado
+C 0x5D74 el borde izquierdo de todo
+C 0x5D79 y el derecho
+L 0x5D7E avanza_por_el_circuito_p3
+C 0x5D7E fuera de la pista
+C 0x5D83 por cualquiera de los lados
+C 0x5D89 fuera de la pista
+C 0x5D8C es la demostracion
+C 0x5D8F juega una persona
+C 0x5D91 lo que suena en cada voz
+C 0x5D94 sin ruido de hierba
+L 0x5D99 avanza_por_el_circuito_p4
+C 0x5D9B donde va la moto, de lado a lado
+L 0x5DA1 avanza_por_el_circuito_p5
+C 0x5DA3 donde va la moto, de lado a lado
+L 0x5DA9 avanza_por_el_circuito_p6
+C 0x5DA9 la velocidad
+C 0x5DAC en la hierba frena
+L 0x5DB2 avanza_por_el_circuito_p7
+C 0x5DB2 la velocidad
+C 0x5DB5 al cambiar o al frenar
+C 0x5DB8 fuera de la pista
+C 0x5DBE una salida mas
+C 0x5DBF fuera de la pista
+C 0x5DC2 cuantas salidas de la pista
+C 0x5DC5 se cuenta una vez cada vez
+C 0x5DC7 en decimal
+C 0x5DCA cuantas salidas de la pista
+L 0x5DCD avanza_por_el_circuito_p8
+C 0x5DCD la velocidad
+C 0x5DD0 parada
+C 0x5DD3 es la demostracion
+C 0x5DD6 por 2
+C 0x5DD8 periodo del ruido
+C 0x5DDA el ruido de la hierba
+C 0x5DDF volumen de la voz B
+C 0x5DE6 lo que suena en cada voz
+C 0x5DE9 con la voz B
+L 0x5DEB avanza_por_el_circuito_p9
+L 0x5DEC avanza_por_el_circuito_p10
+C 0x5DEC lo que suena en cada voz
+C 0x5DF0 que voces suenan, y cual lleva ruido
+L 0x5DF5 avanza_por_el_circuito_p11
+C 0x5DF5 lo que suena en cada voz
+L 0x5DFD avanza_por_el_circuito_p12
+C 0x5DFD por que trozo del circuito va
+C 0x5E00 la curva de este trozo
+C 0x5E02 donde acaba el circuito
+C 0x5E05 se acaba el circuito?
+C 0x5E09 donde acaba el circuito
+C 0x5E10 las vueltas que quedan
+C 0x5E13 una vuelta menos
+C 0x5E14 las vueltas que quedan
+C 0x5E1A era la ultima
+C 0x5E1C ha dado la ultima vuelta
+L 0x5E22 avanza_por_el_circuito_p13
+C 0x5E26 A, en DE
+C 0x5E2A dos pitidos
+C 0x5E2C los pitidos de vuelta nueva
+L 0x5E2F avanza_por_el_circuito_p14
+C 0x5E2F otra vez desde el principio
+L 0x5E32 avanza_por_el_circuito_p15
+C 0x5E32 por que trozo del circuito va
+C 0x5E35 donde esta el horizonte
+C 0x5E39 el horizonte se corre
+C 0x5E41 al reves que la curva
+C 0x5E43 donde esta el horizonte
+C 0x5E46 la velocidad
+C 0x5E49 a que velocidad
+C 0x5E4A lo que queda de resbalar
+C 0x5E4D y si resbala
+L 0x5E56 avanza_por_el_circuito_p16
+C 0x5E56 sin chirrido
+C 0x5E57 la rueda chirria
+L 0x5E5A avanza_por_el_circuito_p17
+C 0x5E5B la curva empuja hacia fuera
+L 0x5E63 avanza_por_el_circuito_p18
+C 0x5E63 que curva es
+C 0x5E71 la suave: hasta 212
+L 0x5E76 avanza_por_el_circuito_p19
+C 0x5E77 gira hacia dentro?
+L 0x5E7B avanza_por_el_circuito_p20
+C 0x5E7B chirria
+C 0x5E7D la rueda chirria
+C 0x5E81 pierde velocidad
+L 0x5E87 avanza_por_el_circuito_p21
+C 0x5E87 la velocidad
+C 0x5E8B al cambiar o al frenar
+C 0x5E8F y no gira
+L 0x5E94 avanza_por_el_circuito_p22
+C 0x5E9A la de en medio: hasta 170
+L 0x5EA2 avanza_por_el_circuito_p23
+C 0x5EA8 la cerrada: hasta 127
+L 0x5EB0 avanza_por_el_circuito_p24
+C 0x5EB0 que curva es
+C 0x5EBE la suave: hasta 212
+L 0x5EC3 avanza_por_el_circuito_p25
+L 0x5ECB avanza_por_el_circuito_p26
+C 0x5ED1 la de en medio: hasta 170
+L 0x5ED9 avanza_por_el_circuito_p27
+C 0x5EDF la cerrada: hasta 127
+L 0x5EE7 interrupcion_de_la_carrera el reloj, y una voz
+C 0x5EE8 ha acabado
+C 0x5EEB ya ha acabado?
+C 0x5EEF los cuadros de cada segundo
+C 0x5EF3 los cuadros de cada segundo
+C 0x5EF6 sesenta cuadros
+C 0x5EFB los cuadros de cada segundo
+C 0x5EFE los segundos
+C 0x5F01 un segundo
+C 0x5F03 en decimal
+C 0x5F04 los segundos
+C 0x5F07 sesenta
+C 0x5F0C los segundos
+C 0x5F0F los minutos
+C 0x5F12 un minuto
+C 0x5F14 en decimal
+C 0x5F15 los minutos
+L 0x5F18 interrupcion_de_la_carrera_p1
+C 0x5F18 lo que falta para la nota
+C 0x5F1B toca?
+C 0x5F1C lo que falta para la nota
+C 0x5F22 cada cuanto toca la musica
+C 0x5F25 lo que falta para la nota
+C 0x5F2A lo que le queda a la nota
+C 0x5F2D aun dura la nota
+C 0x5F30 la musica de la carrera
+L 0x5F34 interrupcion_de_la_carrera_p2
+C 0x5F35 el final de la musica
+C 0x5F39 todas duran lo mismo
+C 0x5F3C la nota
+C 0x5F3F la musica de la carrera
+L 0x5F43 interrupcion_de_la_carrera_p3
+C 0x5F43 la nota
+C 0x5F49 los periodos van entre cuatro
+C 0x5F4B la voz C
+C 0x5F56 volumen de la voz C
+C 0x5F58 volumen once
+C 0x5F5D lo que suena en cada voz
+C 0x5F60 que suene
+C 0x5F62 lo que suena en cada voz
+C 0x5F66 que voces suenan, y cual lleva ruido
+L 0x5F6D interrupcion_de_la_carrera_p4
+C 0x5F6E el gancho que habia
+L 0x5F72 interrupcion_de_la_carrera_p5
+C 0x5F72 desde el principio
+C 0x5F75 la musica de la carrera
+L 0x5F7C pinta_el_reloj minutos y segundos
+C 0x5F7C los segundos
+C 0x5F7F las decenas de segundo
+C 0x5F88 A, en DE
+C 0x5F8B los segundos
+C 0x5F8E los segundos
+C 0x5F93 A, en DE
+C 0x5F96 los minutos
+C 0x5F99 las decenas de minuto
+C 0x5FA2 A, en DE
+C 0x5FA5 los minutos
+C 0x5FA8 los minutos
+C 0x5FAD A, en DE
+B 0x5FB0 ===== LETRAS Y DIBUJOS =====
+L 0x5FB0 suelta tantas veces este, o tantos tal cual
+C 0x5FB2 cero, el final
+C 0x5FB7 cuantas veces
+L 0x5FBB suelta_p1
+C 0x5FBB el mismo
+C 0x5FBF tantas veces este, o tantos tal cual
+L 0x5FC2 suelta_p2
+C 0x5FC2 cuantos tal cual
+C 0x5FC9 tantas veces este, o tantos tal cual
+L 0x5FCC manda_por_columnas de ocho en ocho puntos
+C 0x5FD5 ocho lineas
+C 0x5FD7 de ocho en ocho puntos
+C 0x5FDB vuelve arriba
+C 0x5FE0 ocho filas
+C 0x5FE2 de ocho en ocho puntos
+C 0x5FEA la columna siguiente
+C 0x5FED de ocho en ocho puntos
+L 0x5FF1 escribe hasta un cero
+C 0x5FF3 el final
+C 0x5FF7 A, en DE
+C 0x5FFB la letra siguiente
+C 0x6001 hasta un cero
+L 0x6004 escribe_una_letra A, en DE
+C 0x6007 ocho bytes cada una
+C 0x600A las letras
+L 0x6014 pitido_corto al escribir
+C 0x6015 agudo
+C 0x6020 volumen de la voz A
+C 0x6022 que se apague solo
+C 0x6029 lo que tarda
+C 0x603A lo que suena en cada voz
+C 0x603D con la voz A
+C 0x603F lo que suena en cada voz
+C 0x6043 que voces suenan, y cual lleva ruido
+L 0x6048 escribe_los_puntos cinco cifras; la ultima, siempre un cero
+C 0x6048 sin los ceros de delante
+C 0x6049 de uso vario
+C 0x604D una cifra
+C 0x6053 los ceros de delante, no
+C 0x6057 otra
+C 0x6059 los ceros de delante, no
+C 0x6063 los ceros de delante, no
+C 0x6069 los ceros de delante, no
+C 0x606D los ceros de delante, no
+C 0x6070 el cero de regalo
+C 0x6072 A, en DE
+L 0x6075 escribe_una_cifra los ceros de delante, no
+C 0x6079 lo guarda en los de repuesto
+C 0x607A ya ha salido una
+C 0x607C de uso vario
+C 0x607F y lo recupera
+L 0x6080 escribe_una_cifra_p1
+C 0x6082 las cifras, desde la 26h
+C 0x6084 A, en DE
+L 0x6089 escribe_una_cifra_p2
+C 0x608A la columna siguiente
+L 0x608E escribe_una_cifra_p3
+C 0x608F de uso vario
+L 0x609A escribe_un_tiempo minutos y segundos
+C 0x609A con todos los ceros
+C 0x609C de uso vario
+C 0x60A0 una cifra
+C 0x60A6 los ceros de delante, no
+C 0x60AC los ceros de delante, no
+C 0x60AF dos puntos
+C 0x60B3 A, en DE
+C 0x60C3 los ceros de delante, no
+C 0x60C9 los ceros de delante, no
+B 0x60CC ===== LO QUE HAY EN LA PISTA, EN RECTO =====
+L 0x60CC cartel_en_recto a un lado o al otro
+C 0x60CC a que distancia esta en la pantalla
+C 0x60D4 ocho tamanos
+L 0x60DA cartel_en_recto_p1
+C 0x60DA de dos en dos
+C 0x60DD lo que se mete hacia dentro
+L 0x60E1 cartel_en_recto_p2
+C 0x60E1 el doble por tamano
+L 0x60E8 cartel_en_recto_p3
+C 0x60E8 lo guarda en los de repuesto
+C 0x60E9 el de la izquierda
+C 0x60EC y lo recupera
+C 0x60EE la linea, por dos
+C 0x60F2 donde esta el borde derecho
+C 0x60FB fuera de la pantalla?
+C 0x6100 el dibujo del de la derecha
+C 0x6104 un arbusto
+C 0x6107 el color de los arbustos
+C 0x610A el color del cartel
+C 0x610D a la derecha, una flecha
+C 0x6110 se acerca una curva?
+C 0x6114 una flecha
+C 0x6117 el color de las flechas
+C 0x611A el color del cartel
+L 0x611D cartel_en_recto_p4
+L 0x611E cartel_en_recto_p5
+C 0x611E y lo recupera
+C 0x6120 los sprites
+C 0x6123 su fila
+C 0x6133 el bit que lo corre 32 puntos
+C 0x6136 el color del cartel
+C 0x613E 32 bytes por tamano
+C 0x6148 32 bytes
+L 0x614E cartel_en_recto_p6
+C 0x614E y lo recupera
+C 0x6150 por 2
+C 0x6151 el borde izquierdo
+C 0x615D fuera de la pantalla?
+C 0x6162 el dibujo del de la izquierda
+C 0x6166 un arbusto
+C 0x6169 el color de los arbustos
+C 0x616C el color del cartel
+C 0x616F a la izquierda, una flecha
+C 0x6172 se acerca una curva?
+C 0x6176 una flecha
+C 0x6179 el color de las flechas
+C 0x617C el color del cartel
+L 0x6182 esconde_el_sprite
+C 0x6182 y lo recupera
+C 0x6186 fuera de la pantalla
+L 0x618B horizonte_en_recto una montana, una ciudad o una nube
+C 0x618B y lo recupera
+C 0x618F si hay montana, ciudad o nube
+C 0x6192 cual de los tres
+C 0x6196 a esa altura
+L 0x6198 horizonte_en_recto_p1
+C 0x619C y lo recupera
+C 0x619D con el truco de los 32 puntos
+C 0x61A0 entre 2
+C 0x61A8 su sitio de verdad
+L 0x61AA horizonte_en_recto_p2
+C 0x61AF el color del horizonte
+C 0x61B2 su color, y el bit
+C 0x61B9 32 bytes
+C 0x61BC si hay montana, ciudad o nube
+C 0x61BF una montana?
+C 0x61C7 una ciudad
+L 0x61CD horizonte_en_recto_p3
+C 0x61CD la montana
+L 0x61D3 horizonte_en_recto_p4
+C 0x61D3 una nube
+L 0x61D9 aceite_en_recto una mancha en la pista
+C 0x61D9 a que distancia esta en la pantalla
+C 0x61E2 por 2
+C 0x61E6 el borde de la pista
+C 0x61EC y lo que esta metido
+C 0x61F3 fuera de la pantalla?
+L 0x6200 aceite_en_recto_p1
+C 0x6201 ocho tamanos
+L 0x6207 aceite_en_recto_p2
+C 0x6207 de dos en dos
+C 0x620A lo guarda en los de repuesto
+C 0x620C los sprites
+C 0x620F su fila
+C 0x621B su sitio de verdad
+L 0x621D aceite_en_recto_p3
+C 0x6225 entre 2
+C 0x6226 el bit que lo corre 32 puntos
+C 0x6229 el color del aceite
+C 0x6233 32 bytes por tamano
+C 0x6237 las manchas
+C 0x623E 32 bytes
+L 0x6244 rival_en_recto otra moto
+C 0x6244 a que distancia esta en la pantalla
+C 0x6249 sus cuatro sprites
+C 0x624D por 2
+C 0x6251 el borde de la pista
+C 0x6257 y lo que esta metido
+C 0x625E fuera de la pantalla?
+C 0x6268 sus cuatro sprites
+C 0x626B sin inclinar
+L 0x626D pinta_al_rival de hasta ocho sprites, segun lo cerca
+C 0x626D cuanto mas lejos,
+C 0x6271 por que trozo del circuito va
+C 0x6274 A, en DE
+C 0x6277 mas adelante en el circuito
+C 0x6279 la curva que lleva el
+L 0x627E pinta_al_rival_p1
+C 0x627E su inclinacion
+C 0x6281 y la nuestra
+C 0x6282 como mucho, dos
+L 0x6289 pinta_al_rival_p2
+C 0x6289 a cada lado
+L 0x6290 pinta_al_rival_p3
+C 0x6290 cinco inclinaciones
+C 0x6298 entre 2
+C 0x6299 el bit que lo corre 32 puntos
+C 0x629C lo guarda en los de repuesto
+C 0x62A8 lejos: un solo sprite
+C 0x62AF entre 2
+C 0x62B0 a media distancia: dos colores
+C 0x62B9 cerca: cuatro sprites
+C 0x62BC por inclinacion
+L 0x62C4 pinta_al_rival_p4
+C 0x62C5 la siguiente
+L 0x62C9 pinta_al_rival_p5
+L 0x62CA pinta_al_rival_p6
+C 0x62CB su fila
+C 0x62D9 su sitio de verdad
+L 0x62DB pinta_al_rival_p7
+C 0x62E0 el negro de debajo
+C 0x62F6 su sitio de verdad
+L 0x62F8 pinta_al_rival_p8
+C 0x62FD el color del rival
+C 0x6300 y encima, su color
+L 0x6304 pinta_al_rival_p9
+C 0x6306 la mitad de abajo
+C 0x6315 su sitio de verdad
+L 0x6317 pinta_al_rival_p10
+C 0x631C el negro de debajo
+C 0x6324 la mitad de abajo
+C 0x6333 su sitio de verdad
+L 0x6335 pinta_al_rival_p11
+C 0x633A el color del rival
+C 0x6342 sus dibujos
+L 0x6348 pinta_al_rival_p12
+C 0x6349 los de media distancia
+C 0x634C por tamano
+L 0x6353 pinta_al_rival_p13
+C 0x6354 el siguiente
+L 0x6358 pinta_al_rival_p14
+C 0x6358 por inclinacion
+L 0x635F pinta_al_rival_p15
+C 0x6360 la siguiente
+L 0x6364 pinta_al_rival_p16
+C 0x6365 los que sobran, fuera
+C 0x636E fuera de la pantalla
+L 0x6379 pinta_al_rival_p17
+C 0x637A muy cerca
+C 0x637D por inclinacion
+L 0x6385 pinta_al_rival_p18
+C 0x6386 la siguiente
+L 0x638A pinta_al_rival_p19
+C 0x6390 las de los extremos son mas anchas
+C 0x63A5 el negro de debajo
+L 0x63BA pinta_al_rival_p20
+C 0x63C5 el lado de al lado
+C 0x63C7 entre 2
+L 0x63D4 pinta_al_rival_p21
+C 0x63D9 el negro de debajo
+L 0x63F2 pinta_al_rival_p22
+C 0x63F7 el color del rival
+L 0x6402 esconde_al_rival sus cuatro sprites
+C 0x6402 lo guarda en los de repuesto
+C 0x6406 cuatro, fuera
+C 0x6409 cuatro bytes cada uno
+L 0x640C esconde_al_rival_p1
+L 0x6414 esconde_al_rival_p2
+C 0x6415 lejisimos: un punto negro
+C 0x6418 por inclinacion
+L 0x641F esconde_al_rival_p3
+L 0x6424 esconde_al_rival_p4
+C 0x6425 4 veces
+L 0x6427 esconde_al_rival_p5
+C 0x6427 fuera de la pantalla
+C 0x6446 su sitio de verdad
+L 0x6448 esconde_al_rival_p6
+B 0x645A ===== QUE SE ACERCA =====
+L 0x645A mueve_los_carteles y mira si se ha chocado con uno
+C 0x645B ha dado en el cartel de la derecha
+C 0x645E ha dado en el derecho?
+C 0x6462 ha dado en el cartel de la izquierda
+C 0x6465 y en el izquierdo?
+C 0x6469 la velocidad
+C 0x646C parada
+C 0x646F mas deprisa, mas cerca
+L 0x6474 mueve_los_carteles_p1
+L 0x6475 mueve_los_carteles_p2
+C 0x6479 ha dado en el cartel de la derecha
+C 0x647D el sprite del derecho
+C 0x6480 lo guarda en los de repuesto
+C 0x6481 el cartel de la derecha: a que distancia
+C 0x6484 se acerca
+C 0x6485 el cartel de la derecha: a que distancia
+C 0x648B donde va la moto, de lado a lado
+C 0x648E esta la moto en ese borde?
+C 0x6495 ha dado en el cartel de la derecha
+L 0x6498 mueve_los_carteles_p3
+C 0x649B a donde volver
+L 0x649D mueve_los_carteles_p4
+C 0x649D la suma de ocho trozos
+C 0x64A0 la curva que viene
+C 0x64A3 una curva fuerte a la izquierda?
+C 0x64AA FFh: si
+L 0x64AC mueve_los_carteles_p5
+C 0x64AC el siguiente, una flecha
+L 0x64AF mueve_los_carteles_p6
+C 0x64AF el sprite del izquierdo
+C 0x64B2 y lo recupera
+C 0x64B4 el cartel de la izquierda: a que distancia
+C 0x64B7 se acerca
+C 0x64B8 el cartel de la izquierda: a que distancia
+C 0x64BE donde va la moto, de lado a lado
+C 0x64C1 esta la moto en ese borde?
+C 0x64C8 ha dado en el cartel de la izquierda
+L 0x64CB mueve_los_carteles_p7
+L 0x64D1 mueve_los_carteles_p8
+C 0x64D1 la curva que viene
+C 0x64D4 una curva fuerte a la derecha?
+C 0x64DB FFh: si
+L 0x64DD mueve_los_carteles_p9
+C 0x64DD el siguiente, una flecha
+L 0x64E0 mueve_los_carteles_p10
+C 0x64E0 ha dado en el cartel de la derecha
+C 0x64E4 ha chocado con alguno?
+C 0x64E6 con un cartel o con otra moto
+L 0x64E9 mueve_los_carteles_p11
+L 0x64EE mueve_los_carteles_p12
+L 0x64F4 curva_que_viene la suma de ocho trozos
+C 0x64F4 por que trozo del circuito va
+C 0x64F7 dieciseis mas alla
+C 0x64FB donde acaba el circuito
+C 0x6504 da la vuelta al circuito
+L 0x6507 curva_que_viene_p1
+C 0x6509 ocho trozos
+L 0x650B curva_que_viene_p2
+C 0x650B los suma
+L 0x6510 curva_que_viene_p3
+C 0x6510 el derecho, delante
+C 0x6512 el cartel de la derecha: a que distancia
+C 0x6515 y el otro, a medio camino
+C 0x6517 el cartel de la izquierda: a que distancia
+L 0x651F curva_que_viene_p4
+C 0x651F el derecho, a medio camino
+C 0x6521 el cartel de la derecha: a que distancia
+C 0x6524 y el otro, delante
+C 0x6526 el cartel de la izquierda: a que distancia
+L 0x652E distancia_a_la_pantalla B, el tamano; C, la linea
+C 0x652E aun no se ve
+C 0x6530 los tramos, cada vez mas cortos
+L 0x6533 distancia_a_la_pantalla_p1
+C 0x6533 en que tramo esta
+C 0x6541 ocho lineas por tramo
+C 0x6547 los largos, entre ocho
+L 0x654C distancia_a_la_pantalla_p2
+L 0x6550 distancia_a_la_pantalla_p3
+C 0x6550 y en que linea
+L 0x6556 distancia_a_la_pantalla_p4
+C 0x6559 por 4
+L 0x655E distancia_a_la_pantalla_p5
+C 0x655F justo en el limite
+C 0x6561 la ultima linea del tramo
+L 0x6567 mueve_el_horizonte segun las curvas
+C 0x6567 su sprite
+C 0x6569 lo guarda en los de repuesto
+C 0x656A que trozo del horizonte
+L 0x656D mueve_el_horizonte_p1
+C 0x656D de los tres que hay
+L 0x6576 mueve_el_horizonte_p2
+C 0x657A da la vuelta
+L 0x657E mueve_el_horizonte_p3
+C 0x657E que trozo del horizonte
+C 0x6581 dos bytes cada uno
+C 0x6582 lo que hay en el horizonte
+C 0x6588 el color del horizonte
+C 0x658D si hay montana, ciudad o nube
+C 0x6590 donde esta el horizonte
+L 0x6594 mueve_al_rival o a la mancha de aceite
+C 0x6594 hay aceite
+C 0x6597 toca aceite?
+C 0x659F quita al rival
+C 0x65A1 y lo recupera
+C 0x65A2 sus cuatro sprites
+C 0x65A5 y ya esta puesto
+C 0x65A7 hay aceite
+L 0x65AA mueve_al_rival_p1
+C 0x65AB la velocidad
+C 0x65AE parada
+C 0x65B1 mas deprisa, mas cerca
+L 0x65B7 mueve_al_rival_p2
+C 0x65B8 el sprite del aceite
+C 0x65BA y lo recupera
+C 0x65BB a que distancia esta el rival
+C 0x65BE se acerca
+C 0x65BF a que distancia esta el rival
+L 0x65CA mueve_al_rival_p3
+C 0x65CA a que distancia esta el rival
+C 0x65CD B, el tamano; C, la linea
+C 0x65D2 aun no se ve
+C 0x65D3 es la demostracion
+C 0x65D6 juega una persona
+C 0x65D8 volumen de la voz B
+C 0x65DA sin ruido de moto
+C 0x65E0 no suena la moto del rival
+L 0x65E4 mueve_al_rival_p4
+C 0x65E4 debajo de la moto
+L 0x65EB mueve_al_rival_p5
+C 0x65EC hay aceite
+C 0x65EF el rival, de lado a lado
+C 0x65F3 donde va la moto, de lado a lado
+C 0x65F6 a que distancia pasa
+C 0x65FA sin signo
+L 0x65FC mueve_al_rival_p6
+C 0x65FC dieciseis puntos: lo pisa
+C 0x65FE con sitio, velocidad y color al azar
+C 0x6601 25 pasos resbalando
+C 0x6603 lo que queda de resbalar
+C 0x6606 con sitio, velocidad y color al azar
+L 0x6609 mueve_al_rival_p7
+C 0x6609 los sprites del rival
+C 0x660B y lo recupera
+C 0x660C lo que falta para que salga otro rival
+C 0x660F ya puede salir
+C 0x6613 aun no sale otro
+C 0x6614 lo que falta para que salga otro rival
+L 0x661B mueve_al_rival_p8
+C 0x661B la velocidad del rival
+C 0x661F la velocidad
+C 0x6622 va mas deprisa que nosotros?
+C 0x6627 lo que nos acercamos
+C 0x662E a que distancia esta el rival
+C 0x6632 a que distancia esta el rival
+L 0x6638 mueve_al_rival_p9
+C 0x6638 el ruido de su moto
+L 0x6640 mueve_al_rival_p10
+L 0x6642 mueve_al_rival_p11
+C 0x6643 a que distancia esta el rival
+C 0x6646 viene de atras?
+C 0x664A a nuestra altura
+L 0x6651 mueve_al_rival_p12
+C 0x6651 el rival, de lado a lado
+C 0x6655 donde va la moto, de lado a lado
+C 0x6658 a que distancia pasa
+C 0x665C sin signo
+L 0x665E mueve_al_rival_p13
+C 0x665E ocho puntos: choque
+C 0x6660 con un cartel o con otra moto
+C 0x6662 lo ha adelantado
+L 0x6665 mueve_al_rival_p14
+C 0x6665 el siguiente puede venir de atras
+C 0x6667 el rival puede venir de atras
+L 0x666A sale_otro_rival con sitio, velocidad y color al azar
+C 0x666A por once, mas 171, y el registro R
+C 0x666D en que lado de la pista
+C 0x666F con sitio, velocidad y color al azar
+C 0x6671 tres carriles: 10h, 30h y 50h
+C 0x6674 el rival, de lado a lado
+C 0x6678 C puntos entre 64 lineas
+C 0x667B 64 medidas
+C 0x667E donde va el rival en cada linea
+C 0x6681 el mapa, 72 por 78
+C 0x6684 64 bytes
+C 0x6686 por once, mas 171, y el registro R
+C 0x6689 una de cada dieciseis veces, aceite
+C 0x668E cinco pasos
+C 0x6690 lo que falta para que salga otro rival
+C 0x6693 la velocidad
+C 0x6697 por once, mas 171, y el registro R
+C 0x669A su velocidad
+C 0x669C de 128 a 190
+C 0x669E va mas despacio que nosotros?
+C 0x66A1 no: sale por detras
+C 0x66A3 la velocidad del rival
+C 0x66A6 FFh: si
+C 0x66A8 a que distancia esta el rival
+C 0x66AB el rival puede venir de atras
+L 0x66B0 sale_otro_rival_p1
+C 0x66B0 por once, mas 171, y el registro R
+C 0x66B3 cuatro colores
+C 0x66B5 colores de los rivales
+C 0x66BB el color del rival
+L 0x66C0 sale_otro_rival_p2
+C 0x66C0 la velocidad del rival
+C 0x66C3 sale a lo lejos
+C 0x66C4 a que distancia esta el rival
+L 0x66CA se_cae con un cartel o con otra moto
+C 0x66CA cuantas caidas
+C 0x66CD una caida mas
+C 0x66CF en decimal
+C 0x66D2 cuantas caidas
+L 0x66D5 se_cae_p1
+C 0x66D5 parada
+C 0x66D6 la velocidad
+C 0x66D9 las vueltas del motor
+C 0x66DC las vueltas del motor, la parte fina
+C 0x66DF lo que queda del cambio
+C 0x66E2 cuanto lleva la palanca hacia un lado
+C 0x66E5 en primera
+C 0x66E7 la marcha
+C 0x66EA 24 pasos para levantarse
+C 0x66EC lo que queda para levantarse
+C 0x66EF donde va la moto, de lado a lado
+C 0x66F2 dentro de la pista
+C 0x66F7 por los dos lados
+L 0x66FC se_cae_p2
+C 0x66FC la caida
+C 0x66FF una cifra
+C 0x6702 que pinte otra vez
+L 0x6704 se_cae_p3
+C 0x6704 al borde
+C 0x6706 donde va la moto, de lado a lado
+L 0x670C se_cae_p4
+C 0x670C al otro borde
+C 0x670E donde va la moto, de lado a lado
+L 0x6714 se_cae_p5
+C 0x6714 viene de atras?
+C 0x671C lo que se aleja
+C 0x6723 a que distancia esta el rival
+C 0x6726 mas lejos
+C 0x6727 a que distancia esta el rival
+C 0x672D ya no se ve
+C 0x672E el rival puede venir de atras
+C 0x6731 con sitio, velocidad y color al azar
+L 0x6734 azar por once, mas 171, y el registro R
+C 0x6734 el azar
+C 0x6738 por 8
+C 0x673B once veces
+C 0x673C mas 171
+C 0x673F algo que nadie controla
+C 0x6742 el azar
+L 0x6746 azar_p1
+C 0x6747 a que distancia esta el rival
+C 0x674A el rival puede venir de atras
+C 0x674D ahora, aceite
+C 0x674F hay aceite
+L 0x6753 azar_p2
+C 0x6754 ya esta delante
+C 0x6756 la velocidad del rival
+C 0x6759 a que distancia esta el rival
+L 0x675F ruido_del_rival mas fuerte cuanto mas cerca
+C 0x6760 es la demostracion
+C 0x6763 juega una persona
+C 0x676A B, el tamano; C, la linea
+C 0x6773 lejos no se oye
+C 0x6778 tono de la voz B, parte fina
+C 0x677A el tono
+C 0x6786 el volumen
+C 0x6789 volumen de la voz B
+L 0x678E ruido_del_rival_p1
+C 0x678E lo que suena en cada voz
+C 0x6791 con la voz B
+L 0x6793 ruido_del_rival_p2
+C 0x6793 lo que suena en cada voz
+C 0x6797 que voces suenan, y cual lleva ruido
+C 0x679D no suena la moto del rival
+L 0x67A0 ruido_del_rival_p3
+L 0x67A2 ruido_del_rival_p4
+C 0x67A2 lo que suena en cada voz
+C 0x67A5 la voz B, callada
+L 0x67AA ruido_de_adelantar uno que baja
+C 0x67AA es la demostracion
+C 0x67AD juega una persona
+C 0x67AF tono de la voz B, parte fina
+C 0x67B1 el tono
+C 0x67C4 lo que tarda
+C 0x67CF volumen de la voz B
+C 0x67D1 que se apague solo
+B 0x67DA ===== LA CAIDA =====
+L 0x67DA cae segun lo inclinada que fuera
+C 0x67DA cuanto va inclinada: de 3 a -3
+C 0x67DD a la derecha del todo
+C 0x67E2 a la izquierda del todo
+C 0x67E6 a la derecha
+C 0x67E8 primero se inclina del todo
+C 0x67EB a la izquierda
+C 0x67ED primero se inclina del todo
+C 0x67F0 un golpe largo
+C 0x67F3 la pantalla, en otros colores un rato
+L 0x67F6 cae_p1
+C 0x67F6 un golpe largo
+C 0x67F9 quita lo que haya en la pista
+L 0x67FC rueda_hacia_la_izquierda cuatro dibujos, dos vueltas
+C 0x67FC un cuarto de vuelta
+C 0x67FF un momento
+C 0x6802 de lado
+C 0x6808 otro golpe
+C 0x680B con otros colores
+C 0x6811 hacia la izquierda
+L 0x6817 rueda_hacia_la_izquierda_p1
+C 0x6817 es la demostracion
+C 0x681A juega una persona
+C 0x681E sin volver a donde estaba
+C 0x6825 4096 lineas
+C 0x682B el cielo, derecho
+C 0x682E el color del caracter 0, linea 0
+C 0x6831 2048 lineas
+C 0x6837 el color de la pista contra la hierba
+C 0x683A el color del caracter 256, linea 0
+C 0x683D 2048 lineas
+C 0x6843 con sitio, velocidad y color al azar
+C 0x6846 treinta pasos sin rivales
+C 0x6848 lo que falta para que salga otro rival
+C 0x684B en medio de la pista
+C 0x684D donde va la moto, de lado a lado
+C 0x6850 una cifra
+C 0x6853 mira si empieza una curva
+L 0x6856 rueda_hacia_la_izquierda_p2
+C 0x6856 en la demostracion, se acaba
+L 0x685D cae_hacia_la_derecha
+C 0x685D un golpe largo
+C 0x6860 quita lo que haya en la pista
+L 0x6863 rueda_hacia_la_derecha cuatro dibujos, dos vueltas
+C 0x6863 un cuarto de vuelta
+C 0x6866 un momento
+C 0x6869 de lado
+C 0x686F otro golpe
+C 0x6872 con otros colores
+C 0x6878 hacia la derecha
+L 0x6881 un_momento
+C 0x6881 64 por 256
+L 0x6884 un_momento_p1
+L 0x688A cae_desde_la_segunda primero se inclina del todo
+C 0x688A un golpe largo
+C 0x688D siete sprites
+C 0x6890 de las 64 lineas
+C 0x6896 los bordes, a cero
+L 0x6899 cae_desde_la_segunda_p1
+C 0x6899 un borde, ya girado
+C 0x689E los dos bordes, a la mitad
+C 0x68A1 los dos bordes girados
+C 0x68A4 la carretera, inclinada
+C 0x68A7 solo lo que se ve
+C 0x68AA el horizonte y la pista, en diagonal
+C 0x68B0 cuatro dibujos, dos vueltas
+L 0x68B3 cae_desde_la_segunda_derecha primero se inclina del todo
+C 0x68B3 un golpe largo
+C 0x68B6 siete sprites
+C 0x68B9 de las 64 lineas
+C 0x68BF los bordes, a cero
+L 0x68C2 cae_desde_la_segunda_derecha_p1
+C 0x68C2 un borde, ya girado
+C 0x68C7 los dos bordes, a la mitad
+C 0x68CA los dos bordes girados
+C 0x68CD la carretera, inclinada
+C 0x68D0 solo lo que se ve
+C 0x68D3 el horizonte y la pista, en diagonal
+C 0x68D9 cuatro dibujos, dos vueltas
+L 0x68DC ruido_de_la_caida un golpe largo
+C 0x68DC es la demostracion
+C 0x68DF juega una persona
+C 0x68E1 tono de la voz B, parte fina
+C 0x68E9 grave
+C 0x68EE periodo del ruido
+C 0x68F0 con ruido
+C 0x68FD lo que tarda
+C 0x6908 volumen de la voz B
+C 0x690F lo que suena en cada voz
+C 0x6912 la voz B, con ruido
+C 0x6914 la A, callada
+C 0x6916 lo que suena en cada voz
+C 0x691A que voces suenan, y cual lleva ruido
+L 0x691F quita_lo_de_la_pista siete sprites
+C 0x6922 fuera
+L 0x694C se_cae_en_recto la pantalla, en otros colores un rato
+C 0x694F donde se monta la carretera
+C 0x6952 los colores de media pantalla
+C 0x6958 el cielo inclinado a la derecha, o colores
+C 0x6968 donde se monta la carretera
+C 0x696B el color del cielo
+C 0x696F el color de la pista contra la hierba
+L 0x6973 se_cae_en_recto_p1
+C 0x6974 pista?
+C 0x6978 cielo?
+L 0x6981 se_cae_en_recto_p2
+L 0x6986 se_cae_en_recto_p3
+L 0x6988 se_cae_en_recto_p4
+C 0x698C hasta el final
+C 0x6991 el cielo inclinado a la derecha, o colores
+C 0x699D el mapa, 72 por 78
+C 0x69A0 los siete sprites, tambien
+C 0x69A3 y guarda su color
+C 0x69A9 y guarda su color
+C 0x69AF y guarda su color
+C 0x69B5 y guarda su color
+C 0x69BB y guarda su color
+C 0x69C1 y guarda su color
+C 0x69C4 un golpe largo
+C 0x69C7 un rato
+L 0x69CC se_cae_en_recto_p5
+C 0x69D3 donde se monta la carretera
+C 0x69D9 los colores de antes
+C 0x69DF el mapa, 72 por 78
+C 0x6A0C su diagonal, una sola vez
+C 0x6A0F su diagonal, una sola vez
+C 0x6A12 es la demostracion
+C 0x6A15 juega una persona
+L 0x6A1A oscurece_un_sprite y guarda su color
+C 0x6A1E conserva el bit de los 32 puntos
+C 0x6A24 uno parecido
+L 0x6A2B otro_color uno parecido
+C 0x6A2B transparente y negro, igual
+C 0x6A31 celeste
+L 0x6A47 otro_color_p1
+C 0x6A47 rojo
+L 0x6A4A otro_color_p2
+C 0x6A4F otro
+L 0x6A52 acerca_la_meta con acarreo, ya la ha pasado
+C 0x6A52 el motor ya no acelera
+C 0x6A55 ya la ha pasado?
+C 0x6A57 la velocidad
+C 0x6A5A parada
+C 0x6A5C el color de la pista contra la hierba
+C 0x6A5F borra la de antes
+C 0x6A62 la velocidad
+C 0x6A6B a que distancia esta la meta
+C 0x6A6E se acerca
+C 0x6A70 a que distancia esta la meta
+C 0x6A73 en que linea cae
+C 0x6A79 mas gruesa cuanto mas cerca
+L 0x6A7F acerca_la_meta_p1
+C 0x6A7F de uno a ocho puntos
+L 0x6A87 acerca_la_meta_p2
+C 0x6A87 el doble
+L 0x6A8A acerca_la_meta_p3
+C 0x6A8A que lineas de puntos ocupa la meta
+C 0x6A93 en la tabla de colores
+C 0x6A9A la linea de la meta en la pantalla
+C 0x6AA0 por 16
+C 0x6AA5 el color de la pista contra la hierba
+C 0x6AAB de un color
+L 0x6AB0 pinta_la_raya de un color
+C 0x6AB1 que lineas de puntos ocupa la meta
+C 0x6AB7 la linea de la meta en la pantalla
+L 0x6ABA pinta_la_raya_p1
+C 0x6ABF el caracter siguiente
+L 0x6AD1 pinta_la_raya_p2
+C 0x6AD1 la linea siguiente
+L 0x6AD4 un_cuarto_de_vuelta hacia la izquierda
+C 0x6AD4 donde se monta la carretera
+C 0x6AD7 el color de la pista contra la hierba
+C 0x6ADD el color de la hierba contra el cielo
+C 0x6AE4 el borde, en diagonal
+L 0x6AE6 un_cuarto_de_vuelta_p1
+C 0x6AE6 hasta ahi, hierba
+L 0x6AE7 un_cuarto_de_vuelta_p2
+C 0x6AE7 hierba
+C 0x6AEB el color de la hierba contra el cielo
+C 0x6AEE 8 veces
+L 0x6AF0 un_cuarto_de_vuelta_p3
+C 0x6AF0 el horizonte
+C 0x6AF4 el color del cielo
+L 0x6AF7 un_cuarto_de_vuelta_p4
+C 0x6AF7 cielo
+C 0x6AFD ocho mas abajo
+C 0x6B00 hasta el final
+C 0x6B05 donde se monta la carretera
+L 0x6B14 un_cuarto_de_vuelta_p5
+C 0x6B14 la diagonal, punto a punto
+L 0x6B16 un_cuarto_de_vuelta_p6
+C 0x6B1C un punto mas
+C 0x6B23 hasta abajo
+L 0x6B28 un_cuarto_de_vuelta_derecha hacia la derecha
+C 0x6B28 donde se monta la carretera
+C 0x6B2B el color de la pista contra la hierba
+C 0x6B31 el color de la hierba contra el cielo
+C 0x6B38 el borde, en diagonal
+L 0x6B3A un_cuarto_de_vuelta_derecha_p1
+C 0x6B3B el color del cielo
+L 0x6B3E un_cuarto_de_vuelta_derecha_p2
+C 0x6B3E cielo
+C 0x6B42 el color de la hierba contra el cielo
+C 0x6B45 8 veces
+L 0x6B47 un_cuarto_de_vuelta_derecha_p3
+C 0x6B47 el horizonte
+L 0x6B4B un_cuarto_de_vuelta_derecha_p4
+C 0x6B4B hierba
+C 0x6B51 ocho mas arriba
+C 0x6B54 hasta el final
+C 0x6B59 donde se monta la carretera
+L 0x6B68 un_cuarto_de_vuelta_derecha_p5
+C 0x6B68 la diagonal, punto a punto
+L 0x6B6A un_cuarto_de_vuelta_derecha_p6
+C 0x6B70 un punto mas
+C 0x6B7A hasta arriba
+L 0x6B7F tumbada_a_la_izquierda media pantalla de cada cosa
+C 0x6B7F donde se monta la carretera
+C 0x6B82 el color de la pista contra la hierba
+C 0x6B88 el color de la hierba contra el cielo
+C 0x6B8F el color del cielo
+L 0x6B93 tumbada_a_la_izquierda_p1
+C 0x6B93 la mitad
+L 0x6B95 tumbada_a_la_izquierda_p2
+L 0x6B99 tumbada_a_la_izquierda_p3
+C 0x6B9F ¿232?
+C 0x6BA4 donde se monta la carretera
+L 0x6BB0 tumbada_a_la_derecha media pantalla de cada cosa
+C 0x6BB0 donde se monta la carretera
+C 0x6BB3 el color de la pista contra la hierba
+C 0x6BB9 el color de la hierba contra el cielo
+C 0x6BC0 el color del cielo
+L 0x6BC7 tumbada_y_oscura la misma, en otros colores
+C 0x6BC7 donde se monta la carretera
+C 0x6BCA los colores de la caida
+C 0x6BD0 para la hierba
+C 0x6BD7 y para el cielo
+L 0x6BDE tumbada_y_oscura_derecha la misma, en otros colores
+C 0x6BDE donde se monta la carretera
+C 0x6BE1 los colores de la caida
+C 0x6BE7 para la hierba
+C 0x6BEE y para el cielo
+B 0x6BF5 ===== LA CARRETERA EN PERSPECTIVA =====
+L 0x6BF5 reparte_el_ancho C puntos entre 64 lineas
+C 0x6BF5 el mapa, 72 por 78
+C 0x6BF8 medidas: cuanto se abre la pista en cada linea
+C 0x6BFC 32 lineas
+L 0x6BFE reparte_el_ancho_p1
+C 0x6C03 un punto mas en esta linea
+L 0x6C09 reparte_el_ancho_p2
+C 0x6C0B otra vez
+L 0x6C0F reparte_el_ancho_p3
+L 0x6C10 reparte_el_ancho_p4
+C 0x6C11 lo mismo en la siguiente
+C 0x6C15 las otras 32
+C 0x6C17 el mapa, 72 por 78
+C 0x6C1A medidas: cuanto se abre la pista en cada linea
+L 0x6C1D reparte_el_ancho_p5
+C 0x6C1F la otra mitad
+L 0x6C25 curva_a_lo_lejos el desvio de cada linea, suma de sumas
+C 0x6C25 ocho trozos por delante
+C 0x6C27 la curva de los ocho trozos que vienen
+L 0x6C2B curva_a_lo_lejos_p1
+C 0x6C2B cada uno, con los de antes
+C 0x6C34 ocho tramos
+C 0x6C36 la curva de los ocho trozos que vienen
+C 0x6C39 el desvio de la curva en cada linea
+L 0x6C3C curva_a_lo_lejos_p2
+C 0x6C3F de ocho lineas
+L 0x6C45 curva_a_lo_lejos_p3
+C 0x6C46 un cuarto
+C 0x6C4E encima de lo que ya habia
+C 0x6C59 de uso vario
+C 0x6C61 con signo
+C 0x6C6C de uso vario
+L 0x6C74 calcula_los_bordes de las 64 lineas
+C 0x6C74 por que trozo del circuito va
+C 0x6C77 el desvio de la curva
+C 0x6C7A donde va la moto, de lado a lado
+C 0x6C7D a que lado esta la moto
+C 0x6C82 C puntos entre 64 lineas
+L 0x6C88 calcula_los_bordes_p1
+C 0x6C88 fuera, por la izquierda
+C 0x6C8B C puntos entre 64 lineas
+C 0x6C8E el desvio de la curva en cada linea
+C 0x6C91 el mapa, 72 por 78
+C 0x6C94 y lo que falta
+C 0x6C98 64 lineas
+C 0x6C9A el borde izquierdo
+C 0x6C9D y el derecho
+L 0x6CA0 calcula_los_bordes_p2
+C 0x6CA3 el desvio, y el ancho
+C 0x6CAB dos bytes
+C 0x6CB8 el otro borde: mas lo que falta
+C 0x6CBC con lo que se lleva
+L 0x6CC3 calcula_los_bordes_p3
+C 0x6CC3 el desvio de la curva
+C 0x6CC6 cuanto se abre
+C 0x6CC9 y lo que falta
+C 0x6CCD 64 lineas
+C 0x6CCF el borde izquierdo
+C 0x6CD2 y el derecho
+L 0x6CD5 calcula_los_bordes_p4
+C 0x6CD8 el desvio, menos el ancho
+C 0x6CE0 dos bytes
+C 0x6CED el otro borde: mas lo que falta
+C 0x6CF1 con lo que se lleva
+L 0x6CF8 dibuja_la_recta 256 caracteres, punto a punto
+C 0x6CFB donde se monta la carretera
+C 0x6CFE donde se monta la carretera
+C 0x6D01 todo carretera
+C 0x6D02 2047 bytes
+C 0x6D04 los bordes de la izquierda
+C 0x6D07 ocho filas
+C 0x6D0A donde se monta la carretera
+L 0x6D0F dibuja_la_recta_p1
+L 0x6D10 dibuja_la_recta_p2
+C 0x6D12 desde el centro de la pantalla
+C 0x6D17 fuera?
+C 0x6D22 en que punto del caracter
+C 0x6D24 media linea de ese
+C 0x6D2A lo guarda en los de repuesto
+C 0x6D2C que caracter
+C 0x6D32 y lo recupera
+C 0x6D34 y lo recupera
+L 0x6D3D dibuja_la_recta_p3
+C 0x6D3E los de la izquierda, vacios
+L 0x6D47 dibuja_la_recta_p4
+C 0x6D4B ocho lineas por fila
+C 0x6D53 los bordes de la derecha
+C 0x6D56 ocho filas
+C 0x6D59 donde se monta la carretera
+L 0x6D5E dibuja_la_recta_p5
+L 0x6D5F dibuja_la_recta_p6
+C 0x6D61 desde el centro de la pantalla
+C 0x6D66 fuera?
+C 0x6D71 en que punto del caracter
+C 0x6D73 media linea de ese
+C 0x6D79 lo guarda en los de repuesto
+C 0x6D7B que caracter
+C 0x6D81 y lo recupera
+C 0x6D85 los que quedan hasta el borde
+L 0x6D90 dibuja_la_recta_p7
+C 0x6D91 los de la derecha, vacios
+L 0x6D9A dibuja_la_recta_p8
+C 0x6D9E ocho lineas por fila
+L 0x6DA7 dibuja_la_recta_p9
+C 0x6DA9 la linea entera
+L 0x6DAE dibuja_la_recta_p10
+C 0x6DB0 la linea entera
+L 0x6DB5 rellena_los_huecos los dos bordes girados
+C 0x6DB5 el de un lado
+C 0x6DB8 las lineas que no han salido, entre sus vecinas
+C 0x6DBB y el del otro
+L 0x6DBE rellena_un_borde las lineas que no han salido, entre sus vecinas
+L 0x6DC0 rellena_un_borde_p1
+C 0x6DC0 el otro borde, ya girado
+C 0x6DC3 vacia
+C 0x6DC9 desde el final
+L 0x6DCD rellena_un_borde_p2
+C 0x6DCE hacia atras, de dos en dos
+C 0x6DD1 vacia
+C 0x6DDB la ultima linea buena
+L 0x6DDD rellena_un_borde_p3
+C 0x6DDD la ultima, repetida
+L 0x6DE3 rellena_un_borde_p4
+L 0x6DE4 rellena_un_borde_p5
+C 0x6DE7 vacia
+C 0x6DEB dos vacias seguidas?
+C 0x6DF4 la vecina de abajo
+C 0x6DF9 la media de las dos
+L 0x6DFE rellena_un_borde_p6
+C 0x6E00 la que faltaba
+L 0x6E04 rellena_un_borde_p7
+C 0x6E08 ha llegado al principio?
+C 0x6E13 las dos primeras
+L 0x6E15 rellena_un_borde_p8
+C 0x6E15 la de al lado
+C 0x6E1B menos la de dos mas alla
+C 0x6E21 y dos mas, siguiendo la cuesta
+C 0x6E25 una linea mas
+L 0x6E3A rellena_un_borde_p9
+C 0x6E3C la de dos mas alla
+L 0x6E43 gira_3_izquierda los dos bordes, a la mitad
+C 0x6E43 la parte baja
+C 0x6E45 donde queda girado
+C 0x6E48 desde la linea de mas cerca
+C 0x6E4B el borde izquierdo
+C 0x6E4E linea a linea
+C 0x6E53 donde queda girado
+C 0x6E59 y el derecho
+L 0x6E5C gira_un_borde_3_izquierda linea a linea
+C 0x6E5C el borde derecho de la pista en cada linea
+C 0x6E5E el borde derecho de la pista en cada linea
+C 0x6E62 la mitad del desvio
+L 0x6E69 gira_un_borde_3_izquierda_p1
+C 0x6E6C que linea le toca ahora
+C 0x6E72 dos bytes por linea
+C 0x6E78 y cuanto se corre
+C 0x6E81 con lo que se lleva
+C 0x6E87 64 lineas
+C 0x6E89 linea a linea
+L 0x6E8D gira_un_borde_3_izquierda_p2
+C 0x6E90 fuera: 64 lineas
+C 0x6E92 linea a linea
+L 0x6E96 dibuja_3_izquierda la carretera, inclinada
+C 0x6E96 donde se monta la carretera
+C 0x6E99 donde se monta la carretera
+C 0x6E9C donde se monta la carretera
+C 0x6E9E el cielo, en diagonal
+C 0x6EA0 dos caracteres por fila
+L 0x6EA3 dibuja_3_izquierda_p1
+L 0x6EA4 dibuja_3_izquierda_p2
+C 0x6EA4 vacio
+C 0x6EAB dos caracteres mas
+L 0x6EAF dibuja_3_izquierda_p3
+C 0x6EB4 donde se monta la carretera
+C 0x6EB8 un borde
+C 0x6EBB hasta donde llega
+C 0x6EBE al acabar, el otro
+L 0x6EC2 dibuja_3_izquierda_p4
+C 0x6EC2 un borde, ya girado
+C 0x6EC4 un borde, ya girado
+C 0x6EC6 desde el centro
+C 0x6ECA fuera?
+C 0x6ED9 en que punto del caracter
+C 0x6EDB media linea de ese
+C 0x6EE0 la vecina de arriba
+L 0x6EE2 dibuja_3_izquierda_p5
+C 0x6EE2 que caracter
+C 0x6EE8 los de al lado, vacios
+L 0x6EEE dibuja_3_izquierda_p6
+L 0x6EF5 dibuja_3_izquierda_p7
+L 0x6EF6 dibuja_3_izquierda_p8
+C 0x6EF9 cada cuatro lineas
+L 0x6EFE dibuja_3_izquierda_p9
+L 0x6F04 dibuja_3_izquierda_p10
+C 0x6F05 un caracter mas a la derecha
+L 0x6F0B dibuja_3_izquierda_p11
+C 0x6F0C cada ocho, una fila mas
+L 0x6F17 dibuja_3_izquierda_p12
+C 0x6F19 fuera de la pantalla
+L 0x6F1E dibuja_3_izquierda_el_otro_borde lo mismo
+C 0x6F1E donde se monta la carretera
+C 0x6F22 el otro borde
+L 0x6F28 dibuja_3_izquierda_el_otro_borde_p1
+C 0x6F28 el otro borde, ya girado
+C 0x6F2A el otro borde, ya girado
+C 0x6F2C desde el centro
+C 0x6F30 fuera?
+C 0x6F3F en que punto del caracter
+C 0x6F41 media linea de ese
+C 0x6F46 la vecina de arriba
+L 0x6F47 dibuja_3_izquierda_el_otro_borde_p2
+C 0x6F48 que caracter
+C 0x6F4E borra lo que queda de camino dentro del caracter
+C 0x6F56 los dos bordes caen en el mismo caracter
+L 0x6F5E dibuja_3_izquierda_el_otro_borde_p3
+C 0x6F61 los caracteres de en medio, vacios
+L 0x6F65 dibuja_3_izquierda_el_otro_borde_p4
+L 0x6F66 dibuja_3_izquierda_el_otro_borde_p5
+C 0x6F69 cada cuatro lineas
+L 0x6F6E dibuja_3_izquierda_el_otro_borde_p6
+L 0x6F74 dibuja_3_izquierda_el_otro_borde_p7
+C 0x6F75 un caracter mas a la derecha
+L 0x6F7B dibuja_3_izquierda_el_otro_borde_p8
+C 0x6F7C cada ocho, una fila mas
+L 0x6F87 dibuja_3_izquierda_el_otro_borde_p9
+L 0x6F8E manda_3_izquierda solo lo que se ve
+C 0x6F8E donde se monta la carretera
+C 0x6F91 dos caracteres, y mas por fila
+L 0x6F94 manda_3_izquierda_p1
+C 0x6F95 que fila
+C 0x6FB9 la ultima, entera
+L 0x6FC2 colores_3_izquierda el horizonte y la pista, en diagonal
+C 0x6FC2 la hierba contra el cielo
+C 0x6FC6 la pista contra la hierba
+C 0x6FCA el color del caracter 0, linea 0
+C 0x6FCD 16 lineas
+C 0x6FD6 3 lineas
+C 0x6FDF 4 lineas
+C 0x6FE8 3 lineas
+C 0x6FF0 a la derecha, una flecha
+C 0x6FF8 el horizonte inclinado
+C 0x6FFB el color del caracter 32, linea 0
+C 0x6FFE 32 bytes
+C 0x7007 3 lineas
+C 0x7010 4 lineas
+C 0x7019 3 lineas
+C 0x7024 el horizonte inclinado
+C 0x7027 el color del caracter 64, linea 0
+C 0x702A 48 lineas
+C 0x7033 3 lineas
+C 0x703C 4 lineas
+C 0x7045 3 lineas
+C 0x7050 el horizonte inclinado
+C 0x7053 el color del caracter 96, linea 0
+C 0x7056 64 lineas
+C 0x705F 3 lineas
+C 0x7068 4 lineas
+C 0x7071 3 lineas
+C 0x707C el horizonte inclinado
+C 0x707F el color del caracter 130, linea 0
+C 0x7082 2 lineas
+C 0x708B 4 lineas
+C 0x7094 48 lineas
+C 0x709D 3 lineas
+C 0x70A6 4 lineas
+C 0x70AF 3 lineas
+C 0x70BA el horizonte inclinado
+C 0x70BD el color del caracter 166, linea 0
+C 0x70C0 2 lineas
+C 0x70C9 4 lineas
+C 0x70D2 32 bytes
+C 0x70DB 3 lineas
+C 0x70E4 4 lineas
+C 0x70ED 3 lineas
+C 0x70F8 el horizonte inclinado
+C 0x70FB el color del caracter 202, linea 0
+C 0x70FE 2 lineas
+C 0x7107 4 lineas
+C 0x7110 16 lineas
+C 0x7119 3 lineas
+C 0x7122 4 lineas
+C 0x712B 3 lineas
+C 0x7136 el horizonte inclinado
+C 0x7139 el color del caracter 238, linea 0
+C 0x713C 2 lineas
+C 0x7145 4 lineas
+C 0x714E 3 lineas
+C 0x7157 2 lineas
+C 0x7160 2 lineas
+C 0x716B el horizonte inclinado
+C 0x716E el color del cielo
+C 0x7176 el horizonte inclinado
+C 0x7179 el color del caracter 274, linea 2
+C 0x717C 2 lineas
+C 0x7185 2 lineas
+C 0x718E 3 lineas
+C 0x7197 3 lineas
+C 0x71A8 el horizonte inclinado
+C 0x71AB el color del caracter 308, linea 0
+C 0x71B3 3 lineas
+C 0x71BC 5 lineas
+C 0x71C5 3 lineas
+C 0x71CE 15 lineas
+C 0x71D7 3 lineas
+C 0x71E8 el horizonte inclinado
+C 0x71EB el color del caracter 342, linea 0
+C 0x71F3 3 lineas
+C 0x71FC 5 lineas
+C 0x7205 3 lineas
+C 0x720E 32 bytes
+C 0x7217 3 lineas
+C 0x7228 el horizonte inclinado
+C 0x722B el color del caracter 376, linea 0
+C 0x7233 3 lineas
+C 0x723C 5 lineas
+C 0x7245 3 lineas
+C 0x724E 48 lineas
+C 0x7259 el horizonte inclinado
+C 0x725C el color del caracter 410, linea 0
+C 0x7264 3 lineas
+C 0x726D 5 lineas
+C 0x7276 3 lineas
+C 0x727F 32 bytes
+C 0x728A el horizonte inclinado
+C 0x728D el color del caracter 444, linea 0
+C 0x7295 3 lineas
+C 0x729E 5 lineas
+C 0x72A7 3 lineas
+C 0x72B0 16 lineas
+C 0x72BB el horizonte inclinado
+C 0x72BE el color del caracter 478, linea 0
+C 0x72C6 3 lineas
+C 0x72CF 5 lineas
+C 0x72D8 3 lineas
+L 0x72DF tres_rayas_dos_veces el horizonte inclinado
+C 0x72EE ocho mas alla
+L 0x7301 endereza_3_izquierda los colores, a los de la segunda
+C 0x7301 el color de la hierba contra el cielo
+C 0x7305 el cielo
+C 0x7309 el color del caracter 0, linea 0
+C 0x730C 32 bytes
+C 0x7314 48 lineas
+C 0x731C 64 lineas
+C 0x7324 5 lineas
+C 0x7333 72 lineas
+C 0x7340 el color del caracter 130, linea 0
+C 0x734E 3 lineas
+C 0x735D 5 lineas
+C 0x736C 56 lineas
+C 0x7379 el color del caracter 166, linea 0
+C 0x7387 3 lineas
+C 0x7396 5 lineas
+C 0x73A5 40 lineas
+C 0x73B2 el color del caracter 202, linea 0
+C 0x73C0 3 lineas
+C 0x73CF 5 lineas
+C 0x73DE 24 lineas
+C 0x73EB el color del caracter 238, linea 0
+C 0x73F9 3 lineas
+C 0x7408 4 lineas
+C 0x7417 2 lineas
+L 0x7427 endereza_3_izquierda_p1
+C 0x7428 3 lineas
+C 0x7433 3 lineas
+L 0x7443 endereza_3_izquierda_p2
+C 0x7443 el color de la pista contra la hierba
+C 0x7447 el color del caracter 274, linea 2
+C 0x744A 2 lineas
+C 0x7458 4 lineas
+C 0x7466 2 lineas
+C 0x7473 el color del caracter 308, linea 0
+C 0x7476 16 lineas
+C 0x7484 6 lineas
+C 0x7492 4 lineas
+C 0x74A0 2 lineas
+C 0x74AD el color del caracter 342, linea 0
+C 0x74B0 32 bytes
+C 0x74BE 6 lineas
+C 0x74CC 4 lineas
+C 0x74DA 2 lineas
+C 0x74E7 el color del caracter 376, linea 0
+C 0x74EA 48 lineas
+C 0x74F8 6 lineas
+C 0x7506 4 lineas
+C 0x750D el color del caracter 410, linea 0
+C 0x7510 48 lineas
+C 0x7517 el color del caracter 444, linea 0
+C 0x751A 32 bytes
+C 0x7521 el color del caracter 478, linea 0
+C 0x7524 16 lineas
+L 0x752B cartel_3_izquierda como en recto, pero girado
+C 0x752B B, el tamano; C, la linea
+C 0x7533 lo guarda en los de repuesto
+C 0x7537 y lo recupera
+C 0x7539 la linea, por dos
+C 0x7549 la mitad
+L 0x7550 cartel_3_izquierda_p1
+C 0x7552 en que linea cae
+C 0x7560 entre 2
+C 0x7562 desde el centro
+C 0x756C el dibujo del de la derecha
+C 0x7570 un arbusto
+C 0x7573 el color de los arbustos
+C 0x7576 el color del cartel
+C 0x7579 a la derecha, una flecha
+C 0x757C se acerca una curva?
+C 0x7580 una flecha
+C 0x7583 el color de las flechas
+C 0x7586 el color del cartel
+L 0x7589 cartel_3_izquierda_p2
+C 0x758A en que linea cae
+L 0x7596 cartel_3_izquierda_p3
+L 0x759E cartel_3_izquierda_p4
+L 0x75A8 cartel_3_izquierda_p5
+C 0x75A8 lo guarda en los de repuesto
+C 0x75AA por 2
+C 0x75BA la mitad
+L 0x75C1 cartel_3_izquierda_p6
+C 0x75C3 en que linea cae
+C 0x75D1 entre 2
+C 0x75D3 desde el centro
+C 0x75DD el dibujo del de la izquierda
+C 0x75E1 un arbusto
+C 0x75E4 el color de los arbustos
+C 0x75E7 el color del cartel
+C 0x75EA a la izquierda, una flecha
+C 0x75ED se acerca una curva?
+C 0x75F1 una flecha
+C 0x75F4 el color de las flechas
+C 0x75F7 el color del cartel
+L 0x75FD horizonte_3_izquierda tambien inclinado
+C 0x75FE lo guarda en los de repuesto
+C 0x7603 entre 2
+C 0x7605 su fila, segun la columna
+C 0x7608 si hay montana, ciudad o nube
+C 0x760B una nube
+L 0x7612 horizonte_3_izquierda_p1
+C 0x7616 y lo recupera
+C 0x7617 con el truco de los 32 puntos
+C 0x761A entre 2
+C 0x7622 su sitio de verdad
+L 0x7624 horizonte_3_izquierda_p2
+C 0x7629 el color del horizonte
+C 0x762C su color, y el bit
+C 0x7633 32 bytes
+C 0x7636 si hay montana, ciudad o nube
+C 0x7639 una montana?
+C 0x7641 la ciudad, inclinada
+L 0x7647 horizonte_3_izquierda_p3
+C 0x7647 la montana, inclinada
+L 0x764D aceite_3_izquierda girado
+C 0x764D a que distancia esta en la pantalla
+C 0x7656 por 2
+C 0x765A el borde de la pista
+C 0x766C la mitad
+L 0x7673 aceite_3_izquierda_p1
+C 0x7675 en que linea cae
+C 0x767F la columna, en el centro
+C 0x7684 entre 2
+L 0x7698 rival_3_izquierda girado
+C 0x7698 B, el tamano; C, la linea
+C 0x769D sus cuatro sprites
+C 0x76A1 por 2
+C 0x76A5 el borde de la pista
+C 0x76B7 la mitad
+C 0x76BB sus cuatro sprites
+L 0x76BE rival_3_izquierda_p1
+C 0x76C0 en que linea cae
+C 0x76C4 sus cuatro sprites
+C 0x76C7 sus cuatro sprites
+C 0x76CA la columna, en el centro
+C 0x76CF entre 2
+C 0x76D8 sus cuatro sprites
+C 0x76E0 y su moto, dos mas
+C 0x76E2 de hasta ocho sprites, segun lo cerca
+L 0x76E5 gira_2_izquierda los dos bordes, un cuarto
+C 0x76E7 donde queda girado
+C 0x76EA desde la linea de mas cerca
+C 0x76ED el borde izquierdo
+C 0x76F0 linea a linea
+C 0x76F5 donde queda girado
+C 0x76FB y el derecho
+L 0x76FE gira_un_borde_2_izquierda linea a linea
+C 0x76FE el borde derecho de la pista en cada linea
+C 0x7700 el borde derecho de la pista en cada linea
+C 0x7704 un cuarto del desvio
+C 0x7708 entre 2
+L 0x770F gira_un_borde_2_izquierda_p1
+C 0x7712 que linea le toca ahora
+C 0x7718 dos bytes por linea
+C 0x771E y cuanto se corre
+C 0x7729 con lo que se lleva
+C 0x772F 64 lineas
+C 0x7731 linea a linea
+L 0x7735 gira_un_borde_2_izquierda_p2
+C 0x7738 fuera: 64 lineas
+C 0x773A linea a linea
+L 0x773E dibuja_2_izquierda la carretera, inclinada
+C 0x7741 donde se monta la carretera
+C 0x7744 el cielo, en diagonal, ya hecho
+C 0x7747 2304 bytes
+C 0x7749 donde se monta la carretera
+C 0x774F 1024 bytes
+C 0x7751 al acabar, el otro borde
+C 0x7755 donde se monta la carretera
+C 0x7759 un borde
+L 0x775F dibuja_2_izquierda_p1
+C 0x775F un borde, ya girado
+C 0x7761 un borde, ya girado
+C 0x7763 desde el centro
+C 0x7767 fuera?
+C 0x7776 en que punto del caracter
+C 0x7778 media linea de ese
+C 0x777D la vecina de arriba
+L 0x777F dibuja_2_izquierda_p2
+C 0x777F que caracter
+C 0x7785 los de al lado, vacios
+L 0x778B dibuja_2_izquierda_p3
+L 0x7792 dibuja_2_izquierda_p4
+L 0x7793 dibuja_2_izquierda_p5
+C 0x779A un caracter mas a la derecha
+L 0x779F dibuja_2_izquierda_p6
+C 0x77A1 cada ocho, una fila mas
+L 0x77AF dibuja_2_izquierda_p7
+C 0x77B1 fuera de la pantalla
+L 0x77B6 dibuja_2_izquierda_el_otro_borde lo mismo
+C 0x77B6 donde se monta la carretera
+C 0x77BA el otro borde
+L 0x77C0 dibuja_2_izquierda_el_otro_borde_p1
+C 0x77C0 el otro borde, ya girado
+C 0x77C2 el otro borde, ya girado
+C 0x77C4 desde el centro
+C 0x77C8 fuera?
+C 0x77D7 en que punto del caracter
+C 0x77D9 media linea de ese
+C 0x77DE la vecina de arriba
+L 0x77DF dibuja_2_izquierda_el_otro_borde_p2
+C 0x77E0 que caracter
+C 0x77E6 borra lo que queda de camino dentro del caracter
+C 0x77EE los dos bordes caen en el mismo caracter
+L 0x77F6 dibuja_2_izquierda_el_otro_borde_p3
+C 0x77F9 los caracteres de en medio, vacios
+L 0x77FD dibuja_2_izquierda_el_otro_borde_p4
+L 0x77FE dibuja_2_izquierda_el_otro_borde_p5
+C 0x7805 un caracter mas a la derecha
+L 0x780A dibuja_2_izquierda_el_otro_borde_p6
+C 0x780C cada ocho, una fila mas
+L 0x781A dibuja_2_izquierda_el_otro_borde_p7
+L 0x7821 prepara_el_cielo_2_izquierda su diagonal, una sola vez
+C 0x7821 nueve filas
+C 0x7824 el cielo inclinado a la izquierda
+C 0x7827 el cielo inclinado a la izquierda
+C 0x782A el cielo inclinado a la izquierda
+C 0x782C 2303 bytes
+C 0x7831 el cielo inclinado a la izquierda
+L 0x7834 prepara_el_cielo_2_izquierda_p1
+C 0x7834 medio caracter
+C 0x7839 y los demas, enteros
+L 0x7841 prepara_el_cielo_2_izquierda_p2
+C 0x7843 ocho lineas
+C 0x784A hasta el final
+L 0x784D prepara_el_cielo_2_izquierda_p3
+C 0x784D un escalon mas
+C 0x784F hasta la mitad de la pantalla
+L 0x7858 manda_2_izquierda solo lo que se ve
+C 0x7858 donde se monta la carretera
+C 0x785B dos caracteres, y mas por fila
+L 0x785E manda_2_izquierda_p1
+C 0x786E cuatro mas que en la anterior
+C 0x7872 las demas, enteras
+L 0x787C colores_2_izquierda el horizonte y la pista, en diagonal
+C 0x787F la hierba contra el cielo
+C 0x7883 la pista contra la hierba
+C 0x788D 2 lineas
+C 0x7899 el color del caracter 128, linea 0
+C 0x789C 16 lineas
+C 0x78A5 del horizonte inclinado
+C 0x78A8 el color del caracter 160, linea 0
+C 0x78AB 48 lineas
+C 0x78B4 del horizonte inclinado
+C 0x78B7 el color del caracter 193, linea 0
+C 0x78BA 72 lineas
+C 0x78C3 del horizonte inclinado
+C 0x78C6 el color del caracter 233, linea 0
+C 0x78C9 37 lineas
+C 0x78D2 del horizonte inclinado
+C 0x78D5 el color del caracter 273, linea 0
+C 0x78DC el color del cielo
+C 0x78E2 del horizonte inclinado
+C 0x78E7 10 lineas
+C 0x78F1 del horizonte inclinado
+C 0x78F6 46 lineas
+C 0x7900 del horizonte inclinado
+C 0x7905 16 lineas
+C 0x790C el color del caracter 382, linea 0
+L 0x7927 cuatro_escalones del horizonte inclinado
+C 0x792C 6 lineas
+C 0x793C 4 lineas
+C 0x794C 2 lineas
+L 0x795B cuatro_escalones_al_reves del horizonte inclinado
+C 0x7968 3 lineas
+C 0x797A 5 lineas
+C 0x798C 7 lineas
+L 0x799B endereza_2_izquierda los colores, a los de la primera
+C 0x799E el cielo
+C 0x79A2 11 lineas
+C 0x79A9 el color del caracter 128, linea 0
+C 0x79AC 48 lineas
+C 0x79B4 80 lineas
+L 0x79C0 endereza_2_izquierda_p1
+C 0x79D1 48 lineas
+L 0x79DD endereza_2_izquierda_p2
+C 0x79EE 16 lineas
+L 0x79F8 endereza_2_izquierda_p3
+C 0x79FD diez mas alla
+C 0x7A02 una de cada dos filas
+L 0x7A11 endereza_2_izquierda_p4
+C 0x7A11 el color del caracter 273, linea 0
+C 0x7A1E el color de la pista contra la hierba
+C 0x7A2A 2 lineas
+C 0x7A33 3 lineas
+C 0x7A3C 2 lineas
+C 0x7A49 el color del caracter 310, linea 0
+C 0x7A4C 24 lineas
+L 0x7A57 endereza_2_izquierda_p5
+C 0x7A66 el color del caracter 346, linea 0
+C 0x7A69 48 lineas
+C 0x7A70 el color del caracter 382, linea 0
+C 0x7A73 12 lineas
+L 0x7A7A cartel_2_izquierda como en recto, pero girado
+C 0x7A7A B, el tamano; C, la linea
+C 0x7A82 lo guarda en los de repuesto
+C 0x7A86 y lo recupera
+C 0x7A88 la linea, por dos
+C 0x7A98 un cuarto
+C 0x7A9C entre 2
+L 0x7AA3 cartel_2_izquierda_p1
+C 0x7AA5 en que linea cae
+C 0x7AB0 en que linea cae
+C 0x7AB3 entre 4
+C 0x7AC1 el dibujo del de la derecha
+C 0x7AC5 un arbusto
+C 0x7AC8 el color de los arbustos
+C 0x7ACB el color del cartel
+C 0x7ACE a la derecha, una flecha
+C 0x7AD1 se acerca una curva?
+C 0x7AD5 una flecha
+C 0x7AD8 el color de las flechas
+C 0x7ADB el color del cartel
+L 0x7ADE cartel_2_izquierda_p2
+C 0x7ADF en que linea cae
+L 0x7AEB cartel_2_izquierda_p3
+L 0x7AF3 cartel_2_izquierda_p4
+L 0x7AFD cartel_2_izquierda_p5
+C 0x7AFD lo guarda en los de repuesto
+C 0x7AFF por 2
+C 0x7B0F un cuarto
+C 0x7B13 entre 2
+L 0x7B1A cartel_2_izquierda_p6
+C 0x7B1C en que linea cae
+C 0x7B27 en que linea cae
+C 0x7B2A entre 4
+C 0x7B38 el dibujo del de la izquierda
+C 0x7B3C un arbusto
+C 0x7B3F el color de los arbustos
+C 0x7B42 el color del cartel
+C 0x7B45 a la izquierda, una flecha
+C 0x7B48 se acerca una curva?
+C 0x7B4C una flecha
+C 0x7B4F el color de las flechas
+C 0x7B52 el color del cartel
+L 0x7B58 horizonte_2_izquierda tambien inclinado
+C 0x7B59 lo guarda en los de repuesto
+C 0x7B5E su fila, segun la columna
+C 0x7B64 si hay montana, ciudad o nube
+C 0x7B67 una nube
+L 0x7B6E horizonte_2_izquierda_p1
+C 0x7B72 y lo recupera
+C 0x7B73 con el truco de los 32 puntos
+C 0x7B76 entre 2
+C 0x7B7E su sitio de verdad
+L 0x7B80 horizonte_2_izquierda_p2
+C 0x7B85 el color del horizonte
+C 0x7B88 su color, y el bit
+C 0x7B8F 32 bytes
+C 0x7B92 si hay montana, ciudad o nube
+C 0x7B95 una montana?
+C 0x7B9D la ciudad, inclinada
+L 0x7BA3 horizonte_2_izquierda_p3
+C 0x7BA3 la montana, inclinada
+L 0x7BA9 aceite_2_izquierda girado
+C 0x7BA9 a que distancia esta en la pantalla
+C 0x7BB2 por 2
+C 0x7BB6 el borde de la pista
+C 0x7BC8 un cuarto
+C 0x7BCC entre 2
+L 0x7BD3 aceite_2_izquierda_p1
+C 0x7BD5 en que linea cae
+C 0x7BDF la columna, en el centro
+C 0x7BE4 entre 4
+L 0x7BFA rival_2_izquierda girado
+C 0x7BFA B, el tamano; C, la linea
+C 0x7BFF sus cuatro sprites
+C 0x7C03 por 2
+C 0x7C07 el borde de la pista
+C 0x7C19 un cuarto
+C 0x7C1D entre 2
+C 0x7C21 sus cuatro sprites
+L 0x7C24 rival_2_izquierda_p1
+C 0x7C26 en que linea cae
+C 0x7C2A sus cuatro sprites
+C 0x7C2D sus cuatro sprites
+C 0x7C30 la columna, en el centro
+C 0x7C35 entre 4
+C 0x7C40 sus cuatro sprites
+C 0x7C48 y su moto, uno mas
+C 0x7C4A de hasta ocho sprites, segun lo cerca
+L 0x7C4D gira_1_izquierda los dos bordes, un octavo
+C 0x7C4F donde queda girado
+C 0x7C52 desde la linea de mas cerca
+C 0x7C55 el borde izquierdo
+C 0x7C58 linea a linea
+C 0x7C5D donde queda girado
+C 0x7C63 y el derecho
+L 0x7C66 gira_un_borde_1_izquierda linea a linea
+C 0x7C66 el borde derecho de la pista en cada linea
+C 0x7C68 el borde derecho de la pista en cada linea
+C 0x7C6C un octavo del desvio
+C 0x7C74 entre 2
+L 0x7C7B gira_un_borde_1_izquierda_p1
+C 0x7C7E que linea le toca ahora
+C 0x7C84 dos bytes por linea
+C 0x7C8A y cuanto se corre
+C 0x7C97 con lo que se lleva
+C 0x7C9D 64 lineas
+C 0x7C9F linea a linea
+L 0x7CA3 gira_un_borde_1_izquierda_p2
+C 0x7CA6 fuera: 64 lineas
+C 0x7CA8 linea a linea
+L 0x7CAC dibuja_1_izquierda la carretera, inclinada
+C 0x7CAC donde se monta la carretera
+C 0x7CAF las cuatro primeras filas, por trozos
+L 0x7CB1 dibuja_1_izquierda_p1
+C 0x7CB1 ocho caracteres
+C 0x7CB6 donde se monta la carretera
+L 0x7CB9 dibuja_1_izquierda_p2
+C 0x7CB9 dieciseis
+C 0x7CBE donde se monta la carretera
+L 0x7CC1 dibuja_1_izquierda_p3
+C 0x7CC1 veinticuatro
+C 0x7CC9 donde se monta la carretera
+C 0x7CCF 1791 bytes
+C 0x7CD1 al acabar, el otro borde
+C 0x7CD5 donde se monta la carretera
+C 0x7CD9 un borde
+L 0x7CDF dibuja_1_izquierda_p4
+C 0x7CDF un borde, ya girado
+C 0x7CE1 un borde, ya girado
+C 0x7CE3 desde el centro
+C 0x7CE7 fuera?
+C 0x7CF6 en que punto del caracter
+C 0x7CF8 media linea de ese
+C 0x7CFD la vecina de arriba
+L 0x7CFF dibuja_1_izquierda_p5
+C 0x7CFF que caracter
+C 0x7D05 los de al lado, vacios
+L 0x7D0B dibuja_1_izquierda_p6
+L 0x7D12 dibuja_1_izquierda_p7
+L 0x7D13 dibuja_1_izquierda_p8
+C 0x7D16 un caracter mas a la derecha
+L 0x7D1B dibuja_1_izquierda_p9
+C 0x7D1D cada ocho, una fila mas
+L 0x7D2B dibuja_1_izquierda_p10
+C 0x7D2D fuera de la pantalla
+L 0x7D32 dibuja_1_izquierda_el_otro_borde lo mismo
+C 0x7D32 donde se monta la carretera
+C 0x7D36 el otro borde
+L 0x7D3C dibuja_1_izquierda_el_otro_borde_p1
+C 0x7D3C el otro borde, ya girado
+C 0x7D3E el otro borde, ya girado
+C 0x7D40 desde el centro
+C 0x7D44 fuera?
+C 0x7D53 en que punto del caracter
+C 0x7D55 media linea de ese
+C 0x7D5A la vecina de arriba
+L 0x7D5B dibuja_1_izquierda_el_otro_borde_p2
+C 0x7D5C que caracter
+C 0x7D62 borra lo que queda de camino dentro del caracter
+C 0x7D6A los dos bordes caen en el mismo caracter
+L 0x7D72 dibuja_1_izquierda_el_otro_borde_p3
+C 0x7D75 los caracteres de en medio, vacios
+L 0x7D79 dibuja_1_izquierda_el_otro_borde_p4
+L 0x7D7A dibuja_1_izquierda_el_otro_borde_p5
+C 0x7D7D un caracter mas a la derecha
+L 0x7D82 dibuja_1_izquierda_el_otro_borde_p6
+C 0x7D84 cada ocho, una fila mas
+L 0x7D92 dibuja_1_izquierda_el_otro_borde_p7
+L 0x7D99 manda_1_izquierda solo lo que se ve
+C 0x7D99 donde se monta la carretera
+C 0x7D9F ocho caracteres
+C 0x7DA5 donde se monta la carretera
+C 0x7DAB dieciseis
+C 0x7DB1 donde se monta la carretera
+C 0x7DB7 veinticuatro
+C 0x7DBD donde se monta la carretera
+C 0x7DC3 y las demas, enteras
+L 0x7DC9 colores_1_izquierda el horizonte y la pista, en diagonal
+C 0x7DCE la pista contra la hierba
+C 0x7DD2 el color del caracter 192, linea 0
+L 0x7DD5 colores_1_izquierda_p1
+C 0x7DE1 una linea mas abajo
+C 0x7DE9 hasta el tercio siguiente
+C 0x7DF0 el color del cielo
+L 0x7DF4 colores_1_izquierda_p2
+L 0x7DF5 colores_1_izquierda_p3
+C 0x7DFA el caracter siguiente
+C 0x7E00 en diagonal
+L 0x7E0F endereza_1_izquierda los colores, a los de la recta
+C 0x7E0F el cielo
+C 0x7E13 64 lineas
+C 0x7E16 el color del caracter 192, linea 0
+C 0x7E1D 128 lineas
+C 0x7E26 el color de la pista contra la hierba
+L 0x7E2E endereza_1_izquierda_p1
+L 0x7E2F endereza_1_izquierda_p2
+C 0x7E42 en diagonal
+L 0x7E51 cartel_1_izquierda como en recto, pero girado
+C 0x7E51 B, el tamano; C, la linea
+C 0x7E59 lo guarda en los de repuesto
+C 0x7E5D y lo recupera
+C 0x7E5F la linea, por dos
+C 0x7E6F un octavo
+C 0x7E73 entre 2
+C 0x7E77 entre 2
+L 0x7E7E cartel_1_izquierda_p1
+C 0x7E80 en que linea cae
+C 0x7E8B en que linea cae
+C 0x7E8E entre 8
+C 0x7E9E el dibujo del de la derecha
+C 0x7EA2 un arbusto
+C 0x7EA5 el color de los arbustos
+C 0x7EA8 el color del cartel
+C 0x7EAB a la derecha, una flecha
+C 0x7EAE se acerca una curva?
+C 0x7EB2 una flecha
+C 0x7EB5 el color de las flechas
+C 0x7EB8 el color del cartel
+L 0x7EBB cartel_1_izquierda_p2
+C 0x7EBC en que linea cae
+L 0x7EC8 cartel_1_izquierda_p3
+L 0x7ED0 cartel_1_izquierda_p4
+L 0x7EDA cartel_1_izquierda_p5
+C 0x7EDA lo guarda en los de repuesto
+C 0x7EDC por 2
+C 0x7EEC un octavo
+C 0x7EF0 entre 2
+C 0x7EF4 entre 2
+L 0x7EFB cartel_1_izquierda_p6
+C 0x7EFD en que linea cae
+C 0x7F08 en que linea cae
+C 0x7F0B entre 8
+C 0x7F1B el dibujo del de la izquierda
+C 0x7F1F un arbusto
+C 0x7F22 el color de los arbustos
+C 0x7F25 el color del cartel
+C 0x7F28 a la izquierda, una flecha
+C 0x7F2B se acerca una curva?
+C 0x7F2F una flecha
+C 0x7F32 el color de las flechas
+C 0x7F35 el color del cartel
+L 0x7F3B horizonte_1_izquierda tambien inclinado
+C 0x7F3C lo guarda en los de repuesto
+C 0x7F41 su fila, segun la columna
+C 0x7F49 si hay montana, ciudad o nube
+C 0x7F4C una nube
+L 0x7F53 horizonte_1_izquierda_p1
+C 0x7F57 y lo recupera
+C 0x7F58 con el truco de los 32 puntos
+C 0x7F5B entre 2
+C 0x7F63 su sitio de verdad
+L 0x7F65 horizonte_1_izquierda_p2
+C 0x7F6A el color del horizonte
+C 0x7F6D su color, y el bit
+C 0x7F74 32 bytes
+C 0x7F77 si hay montana, ciudad o nube
+C 0x7F7A una montana?
+C 0x7F82 la ciudad, inclinada
+L 0x7F88 horizonte_1_izquierda_p3
+C 0x7F88 la montana, inclinada
+L 0x7F8E aceite_1_izquierda girado
+C 0x7F8E a que distancia esta en la pantalla
+C 0x7F97 por 2
+C 0x7F9B el borde de la pista
+C 0x7FAD un octavo
+C 0x7FB1 entre 2
+C 0x7FB5 entre 2
+L 0x7FBC aceite_1_izquierda_p1
+C 0x7FBE en que linea cae
+C 0x7FC8 la columna, en el centro
+C 0x7FCD entre 8
+L 0x7FE5 rival_1_izquierda girado
+C 0x7FE5 B, el tamano; C, la linea
+C 0x7FEA sus cuatro sprites
+C 0x7FEE por 2
+C 0x7FF2 el borde de la pista
+C 0x8004 un octavo
+C 0x8008 entre 2
+C 0x800C entre 2
+C 0x8010 sus cuatro sprites
+L 0x8013 rival_1_izquierda_p1
+C 0x8015 en que linea cae
+C 0x8019 sus cuatro sprites
+C 0x801C sus cuatro sprites
+C 0x801F la columna, en el centro
+C 0x8024 entre 8
+C 0x8031 sus cuatro sprites
+C 0x803B de hasta ocho sprites, segun lo cerca
+L 0x803E gira_3_derecha los dos bordes, a la mitad
+C 0x8040 donde queda girado
+C 0x8043 desde la linea de mas cerca
+C 0x8046 el borde izquierdo
+C 0x8049 linea a linea
+C 0x804E donde queda girado
+C 0x8054 y el derecho
+L 0x8057 gira_un_borde_3_derecha linea a linea
+C 0x8057 el borde derecho de la pista en cada linea
+C 0x8059 el borde derecho de la pista en cada linea
+C 0x805E la mitad del desvio
+C 0x8060 entre 2
+C 0x806A por 2
+C 0x8074 entre 2
+C 0x8082 64 lineas
+C 0x8084 linea a linea
+L 0x8088 gira_un_borde_3_derecha_p1
+C 0x808B fuera: 64 lineas
+C 0x808D linea a linea
+L 0x8091 dibuja_3_derecha la carretera, inclinada
+C 0x8093 el cielo, en diagonal
+L 0x8098 dibuja_3_derecha_p1
+L 0x8099 dibuja_3_derecha_p2
+C 0x8099 vacio
+C 0x809F dos caracteres menos
+L 0x80A3 dibuja_3_derecha_p3
+C 0x80A8 donde se monta la carretera
+C 0x80AB donde se monta la carretera
+C 0x80AF donde se monta la carretera
+C 0x80B4 un borde, ya girado
+L 0x80BA dibuja_3_derecha_p4
+C 0x80BA un borde, ya girado
+C 0x80BC un borde, ya girado
+C 0x80BE desde el centro
+C 0x80C2 fuera?
+C 0x80D0 en que punto del caracter
+C 0x80D2 media linea de ese
+C 0x80D7 la vecina de arriba
+C 0x80E0 el trozo del borde
+L 0x80F0 dibuja_3_derecha_p5
+C 0x80F1 los de al lado
+L 0x80F7 dibuja_3_derecha_p6
+L 0x80F8 dibuja_3_derecha_p7
+C 0x80FA cada cuatro lineas
+L 0x8104 dibuja_3_derecha_p8
+C 0x8105 un caracter mas a la izquierda
+L 0x810A dibuja_3_derecha_p9
+C 0x8110 la ultima columna
+C 0x8112 una fila mas
+C 0x8118 lo mismo
+L 0x811B dibuja_3_derecha_p10
+C 0x8122 fuera de la pantalla
+L 0x8124 dibuja_3_derecha_p11
+C 0x8126 los de al lado, vacios
+L 0x812F dibuja_3_derecha_el_otro_borde lo mismo
+C 0x812F donde se monta la carretera
+C 0x8133 el otro borde
+L 0x8139 dibuja_3_derecha_el_otro_borde_p1
+C 0x8139 el otro borde, ya girado
+C 0x813B el otro borde, ya girado
+C 0x813D desde el centro
+C 0x8141 fuera?
+C 0x814F en que punto del caracter
+C 0x8151 media linea de ese
+C 0x8156 la vecina de arriba
+L 0x8167 dibuja_3_derecha_el_otro_borde_p2
+L 0x8169 dibuja_3_derecha_el_otro_borde_p3
+L 0x8171 dibuja_3_derecha_el_otro_borde_p4
+L 0x8172 dibuja_3_derecha_el_otro_borde_p5
+C 0x8174 cada cuatro lineas
+L 0x817E dibuja_3_derecha_el_otro_borde_p6
+C 0x817F un caracter mas a la izquierda
+L 0x8184 dibuja_3_derecha_el_otro_borde_p7
+C 0x818A la ultima columna
+C 0x818C una fila mas
+L 0x8193 dibuja_3_derecha_el_otro_borde_p8
+C 0x8194 la misma columna, en la fila de abajo
+L 0x819C manda_3_derecha solo lo que se ve
+C 0x819C donde se monta la carretera
+C 0x819F dos caracteres y medio, y mas por fila
+L 0x81A2 manda_3_derecha_p1
+C 0x81AE la fila siguiente
+C 0x81BB la ultima, entera
+L 0x81C4 colores_3_derecha el horizonte y la pista, en diagonal
+C 0x81CC el horizonte inclinado
+C 0x81CF la hierba contra el cielo
+C 0x81D3 la pista contra la hierba
+C 0x81D7 el color del caracter 28, linea 5
+C 0x81DA 3 lineas
+C 0x81E3 3 lineas
+C 0x81EC 20 lineas
+C 0x81F7 el horizonte inclinado
+C 0x81FA el color del caracter 58, linea 5
+C 0x81FD 3 lineas
+C 0x8206 3 lineas
+C 0x820F 36 lineas
+C 0x821A el horizonte inclinado
+C 0x821D el color del caracter 88, linea 5
+C 0x8220 3 lineas
+C 0x8229 3 lineas
+C 0x8232 52 lineas
+C 0x823D el horizonte inclinado
+C 0x8240 el color del caracter 118, linea 5
+C 0x8243 3 lineas
+C 0x824C 3 lineas
+C 0x8255 66 lineas
+C 0x8260 el horizonte inclinado
+C 0x8263 el color del caracter 148, linea 5
+C 0x8266 3 lineas
+C 0x826F 3 lineas
+C 0x8278 50 lineas
+C 0x8281 4 lineas
+C 0x828A 2 lineas
+C 0x8295 el horizonte inclinado
+C 0x8298 el color del caracter 178, linea 5
+C 0x829B 3 lineas
+C 0x82A4 3 lineas
+C 0x82AD 34 lineas
+C 0x82B6 4 lineas
+C 0x82BF 2 lineas
+C 0x82CA el horizonte inclinado
+C 0x82CD el color del caracter 208, linea 5
+C 0x82D0 3 lineas
+C 0x82D9 3 lineas
+C 0x82E2 18 lineas
+C 0x82EB 4 lineas
+C 0x82F4 2 lineas
+C 0x82FF el horizonte inclinado
+C 0x8302 el color del caracter 238, linea 5
+C 0x8305 2 lineas
+C 0x830E 3 lineas
+C 0x8317 2 lineas
+C 0x8320 4 lineas
+C 0x8329 2 lineas
+C 0x8330 el color del cielo
+C 0x8334 el color del caracter 266, linea 7
+C 0x833D 3 lineas
+C 0x8346 2 lineas
+C 0x834F 3 lineas
+C 0x8358 2 lineas
+C 0x8363 el horizonte inclinado
+C 0x8366 el color del caracter 294, linea 7
+C 0x836F 3 lineas
+C 0x8378 18 lineas
+C 0x8381 3 lineas
+C 0x838F 3 lineas
+C 0x839A el horizonte inclinado
+C 0x839D el color del caracter 322, linea 7
+C 0x83A6 3 lineas
+C 0x83AF 34 lineas
+C 0x83B8 3 lineas
+C 0x83C6 3 lineas
+C 0x83D1 el horizonte inclinado
+C 0x83D4 el color del caracter 352, linea 3
+C 0x83D7 50 lineas
+C 0x83E0 3 lineas
+C 0x83EE 3 lineas
+C 0x83F9 el horizonte inclinado
+C 0x83FC el color del caracter 384, linea 0
+C 0x83FF 37 lineas
+C 0x8408 3 lineas
+C 0x8416 3 lineas
+C 0x8421 el horizonte inclinado
+C 0x8424 el color del caracter 416, linea 0
+C 0x8427 21 lineas
+C 0x8430 3 lineas
+C 0x843E 3 lineas
+C 0x8449 el horizonte inclinado
+C 0x844C el color del caracter 448, linea 0
+C 0x844F 5 lineas
+C 0x8458 3 lineas
+C 0x8466 3 lineas
+L 0x8471 tres_rayas_dos_veces_derecha el horizonte inclinado
+L 0x8491 endereza_3_derecha los colores, a los de la segunda
+C 0x8491 el color de la hierba contra el cielo
+C 0x8495 el cielo
+C 0x8499 el color del caracter 28, linea 5
+C 0x849C 27 lineas
+C 0x84A3 el color del caracter 58, linea 5
+C 0x84A6 43 lineas
+C 0x84AD el color del caracter 88, linea 5
+C 0x84B0 59 lineas
+C 0x84B7 el color del caracter 118, linea 5
+C 0x84BA 72 lineas
+C 0x84CD el color del caracter 148, linea 5
+C 0x84D0 56 lineas
+C 0x84E5 3 lineas
+C 0x84FD el color del caracter 178, linea 5
+C 0x8500 40 lineas
+C 0x8515 3 lineas
+C 0x852D el color del caracter 208, linea 5
+C 0x8530 24 lineas
+C 0x8545 3 lineas
+C 0x855D el color del caracter 238, linea 5
+C 0x8560 8 lineas
+C 0x8575 3 lineas
+L 0x8590 endereza_3_derecha_p1
+C 0x8591 3 lineas
+C 0x859C 3 lineas
+L 0x85AC endereza_3_derecha_p2
+C 0x85AC el color de la pista contra la hierba
+C 0x85B0 el color del caracter 266, linea 7
+C 0x85BE 2 lineas
+C 0x85CC 4 lineas
+C 0x85D5 2 lineas
+C 0x85DC el color del caracter 294, linea 7
+C 0x85EA 2 lineas
+C 0x85F8 4 lineas
+C 0x8606 18 lineas
+C 0x860D el color del caracter 322, linea 7
+C 0x861B 2 lineas
+C 0x8629 4 lineas
+C 0x8637 34 lineas
+C 0x863E el color del caracter 352, linea 3
+C 0x8646 4 lineas
+C 0x8654 50 lineas
+C 0x865B el color del caracter 384, linea 0
+C 0x865E 44 lineas
+C 0x8666 28 lineas
+C 0x866E 12 lineas
+L 0x8675 cartel_3_derecha como en recto, pero girado
+C 0x8675 B, el tamano; C, la linea
+C 0x867E por 2
+C 0x867F lo guarda en los de repuesto
+C 0x8683 y lo recupera
+C 0x8694 entre 2
+C 0x8696 entre 2
+C 0x86A1 en que linea cae
+C 0x86A4 entre 2
+C 0x86B2 el dibujo del de la derecha
+C 0x86B6 un arbusto
+C 0x86B9 el color de los arbustos
+C 0x86BC el color del cartel
+C 0x86BF a la derecha, una flecha
+C 0x86C2 se acerca una curva?
+C 0x86C6 una flecha
+C 0x86C9 el color de las flechas
+C 0x86CC el color del cartel
+L 0x86CF cartel_3_derecha_p1
+C 0x86D0 en que linea cae
+L 0x86DC cartel_3_derecha_p2
+L 0x86E4 cartel_3_derecha_p3
+L 0x86EE cartel_3_derecha_p4
+C 0x86EE lo guarda en los de repuesto
+C 0x86FF entre 2
+C 0x8701 entre 2
+C 0x870C en que linea cae
+C 0x870F entre 2
+C 0x871D el dibujo del de la izquierda
+C 0x8721 un arbusto
+C 0x8724 el color de los arbustos
+C 0x8727 el color del cartel
+C 0x872A a la izquierda, una flecha
+C 0x872D se acerca una curva?
+C 0x8731 una flecha
+C 0x8734 el color de las flechas
+C 0x8737 el color del cartel
+L 0x873D horizonte_3_derecha tambien inclinado
+C 0x873E lo guarda en los de repuesto
+C 0x8742 entre 2
+C 0x8744 su fila, segun la columna
+C 0x8748 si hay montana, ciudad o nube
+C 0x874B una nube
+L 0x8752 horizonte_3_derecha_p1
+C 0x8756 y lo recupera
+C 0x8757 con el truco de los 32 puntos
+C 0x875A entre 2
+C 0x8762 su sitio de verdad
+L 0x8764 horizonte_3_derecha_p2
+C 0x8769 el color del horizonte
+C 0x876C su color, y el bit
+C 0x8773 32 bytes
+C 0x8776 si hay montana, ciudad o nube
+C 0x8779 una montana?
+L 0x8787 horizonte_3_derecha_p3
+C 0x8787 la montana, inclinada
+L 0x878D aceite_3_derecha girado
+C 0x878D a que distancia esta en la pantalla
+C 0x8796 por 2
+C 0x879A el borde de la pista
+C 0x87AD entre 2
+C 0x87AF entre 2
+C 0x87BD entre 2
+L 0x87D2 rival_3_derecha girado
+C 0x87D2 B, el tamano; C, la linea
+C 0x87D7 sus cuatro sprites
+C 0x87DB por 2
+C 0x87DF el borde de la pista
+C 0x87F2 entre 2
+C 0x87F4 entre 2
+C 0x87F8 sus cuatro sprites
+C 0x87FB sus cuatro sprites
+C 0x8802 entre 2
+C 0x880D sus cuatro sprites
+C 0x8816 de hasta ocho sprites, segun lo cerca
+L 0x8819 gira_2_derecha los dos bordes, un cuarto
+C 0x881B donde queda girado
+C 0x881E desde la linea de mas cerca
+C 0x8821 el borde izquierdo
+C 0x8824 linea a linea
+C 0x8829 donde queda girado
+C 0x882F y el derecho
+L 0x8832 gira_un_borde_2_derecha linea a linea
+C 0x8832 el borde derecho de la pista en cada linea
+C 0x8834 el borde derecho de la pista en cada linea
+C 0x8839 un cuarto del desvio
+C 0x883B entre 2
+C 0x883C entre 2
+C 0x883E entre 2
+C 0x8848 por 2
+C 0x8852 entre 4
+C 0x8862 64 lineas
+C 0x8864 linea a linea
+L 0x8868 gira_un_borde_2_derecha_p1
+C 0x886B fuera: 64 lineas
+C 0x886D linea a linea
+L 0x8871 dibuja_2_derecha la carretera, inclinada
+C 0x8874 donde se monta la carretera
+C 0x8877 el cielo, en diagonal, ya hecho
+C 0x887A 2304 bytes
+C 0x887C donde se monta la carretera
+C 0x8882 1024 bytes
+C 0x8884 al acabar, el otro borde
+C 0x8888 donde se monta la carretera
+C 0x888C un borde, ya girado
+L 0x8892 dibuja_2_derecha_p1
+C 0x8892 un borde, ya girado
+C 0x8894 un borde, ya girado
+C 0x8896 desde el centro
+C 0x889A fuera?
+C 0x88A8 en que punto del caracter
+C 0x88AA media linea de ese
+L 0x88B0 dibuja_2_derecha_p2
+C 0x88B1 que caracter
+C 0x88B4 la columna
+C 0x88B7 el trozo del borde
+L 0x88C4 dibuja_2_derecha_p3
+C 0x88C7 los de al lado, vacios
+L 0x88CC dibuja_2_derecha_p4
+C 0x88D3 un caracter mas a la izquierda
+L 0x88D9 dibuja_2_derecha_p5
+C 0x88DB cada ocho, una fila mas
+L 0x88E9 dibuja_2_derecha_p6
+C 0x88EA fuera de la pantalla
+L 0x88F0 dibuja_2_derecha_el_otro_borde lo mismo
+C 0x88F0 donde se monta la carretera
+C 0x88F4 el otro borde, ya girado
+L 0x88FA dibuja_2_derecha_el_otro_borde_p1
+C 0x88FA el otro borde, ya girado
+C 0x88FC el otro borde, ya girado
+C 0x88FE desde el centro
+C 0x8902 fuera?
+C 0x8911 en que punto del caracter
+C 0x8913 media linea de ese
+C 0x8918 la vecina de arriba
+C 0x891A que caracter
+L 0x891C dibuja_2_derecha_el_otro_borde_p2
+C 0x8920 lo que queda fuera del camino, borrado
+L 0x8929 dibuja_2_derecha_el_otro_borde_p3
+C 0x892A y los caracteres hasta el final, vacios
+L 0x8930 dibuja_2_derecha_el_otro_borde_p4
+L 0x8931 dibuja_2_derecha_el_otro_borde_p5
+C 0x8938 un caracter mas a la izquierda
+L 0x893E dibuja_2_derecha_el_otro_borde_p6
+C 0x8940 cada ocho, una fila mas
+L 0x894E dibuja_2_derecha_el_otro_borde_p7
+L 0x8955 prepara_el_cielo_2_derecha su diagonal, una sola vez
+C 0x8955 la primera fila, vacia
+C 0x8957 el cielo inclinado a la derecha, o colores
+L 0x895A prepara_el_cielo_2_derecha_p1
+C 0x895A el cielo inclinado a la derecha, o colores
+C 0x8969 el cielo inclinado a la derecha, o colores
+L 0x8974 prepara_el_cielo_2_derecha_p2
+L 0x8975 prepara_el_cielo_2_derecha_p3
+C 0x8975 los enteros
+L 0x897C prepara_el_cielo_2_derecha_p4
+C 0x897C y los vacios
+L 0x8989 prepara_el_cielo_2_derecha_p5
+C 0x898F medio caracter
+L 0x8994 prepara_el_cielo_2_derecha_p6
+C 0x8994 los vacios
+C 0x899B otra vez los enteros
+C 0x899D ocho lineas
+L 0x89A7 prepara_el_cielo_2_derecha_p7
+C 0x89A7 medio caracter
+C 0x89AB los demas
+L 0x89B5 prepara_el_cielo_2_derecha_p8
+L 0x89BB manda_2_derecha solo lo que se ve
+C 0x89BB donde se monta la carretera
+C 0x89BE dos caracteres, y mas por fila
+L 0x89C1 manda_2_derecha_p1
+C 0x89CE cuatro caracteres mas que en la anterior
+C 0x89D9 las demas, enteras
+L 0x89E3 colores_2_derecha el horizonte y la pista, en diagonal
+C 0x89E6 la hierba contra el cielo
+C 0x89EA la pista contra la hierba
+C 0x89F9 2 lineas
+C 0x8A03 del horizonte inclinado
+C 0x8A08 16 lineas
+C 0x8A12 del horizonte inclinado
+C 0x8A17 48 lineas
+C 0x8A21 del horizonte inclinado
+C 0x8A26 65 lineas
+C 0x8A30 del horizonte inclinado
+C 0x8A35 33 lineas
+C 0x8A3C el color del caracter 270, linea 0
+C 0x8A43 el color del cielo
+C 0x8A4F 2 lineas
+C 0x8A58 del horizonte inclinado
+C 0x8A5B el color del caracter 288, linea 7
+C 0x8A5E 41 lineas
+C 0x8A67 del horizonte inclinado
+C 0x8A6A el color del caracter 320, linea 0
+C 0x8A6D 16 lineas
+C 0x8A76 del horizonte inclinado
+C 0x8A79 el color del caracter 352, linea 0
+C 0x8A7C 3 lineas
+L 0x8A94 cuatro_escalones_derecha del horizonte inclinado
+C 0x8AA1 2 lineas
+C 0x8AB1 4 lineas
+C 0x8AC1 6 lineas
+L 0x8AC8 cuatro_escalones_derecha_al_reves del horizonte inclinado
+C 0x8AC8 7 lineas
+C 0x8AD8 5 lineas
+C 0x8AEA 3 lineas
+L 0x8B05 endereza_2_derecha los colores, a los de la primera
+C 0x8B08 el cielo
+C 0x8B0C 9 lineas
+C 0x8B13 el color del caracter 154, linea 7
+C 0x8B16 41 lineas
+C 0x8B1D el color del caracter 182, linea 7
+C 0x8B20 73 lineas
+C 0x8B27 el color del caracter 210, linea 7
+C 0x8B2A 48 lineas
+L 0x8B35 endereza_2_derecha_p1
+C 0x8B44 el color del caracter 238, linea 7
+C 0x8B47 16 lineas
+L 0x8B52 endereza_2_derecha_p2
+L 0x8B64 endereza_2_derecha_p3
+C 0x8B69 seis atras
+C 0x8B6E una de cada dos filas
+L 0x8B7D endereza_2_derecha_p4
+C 0x8B7D el color del caracter 269, linea 1
+C 0x8B8A el color de la pista contra la hierba
+C 0x8B96 2 lineas
+C 0x8B9F 3 lineas
+C 0x8BA8 2 lineas
+L 0x8BBA endereza_2_derecha_p5
+C 0x8BCB 18 lineas
+C 0x8BD2 el color del caracter 320, linea 0
+C 0x8BD5 42 lineas
+C 0x8BDD 10 lineas
+L 0x8BE4 cartel_2_derecha como en recto, pero girado
+C 0x8BE4 B, el tamano; C, la linea
+C 0x8BED por 2
+C 0x8BEE lo guarda en los de repuesto
+C 0x8BF2 y lo recupera
+C 0x8C03 entre 2
+C 0x8C05 entre 2
+C 0x8C06 entre 2
+C 0x8C08 entre 2
+C 0x8C13 en que linea cae
+C 0x8C16 entre 4
+C 0x8C26 el dibujo del de la derecha
+C 0x8C2A un arbusto
+C 0x8C2D el color de los arbustos
+C 0x8C30 el color del cartel
+C 0x8C33 a la derecha, una flecha
+C 0x8C36 se acerca una curva?
+C 0x8C3A una flecha
+C 0x8C3D el color de las flechas
+C 0x8C40 el color del cartel
+L 0x8C43 cartel_2_derecha_p1
+C 0x8C44 en que linea cae
+L 0x8C50 cartel_2_derecha_p2
+L 0x8C58 cartel_2_derecha_p3
+L 0x8C62 cartel_2_derecha_p4
+C 0x8C62 lo guarda en los de repuesto
+C 0x8C73 entre 2
+C 0x8C75 entre 2
+C 0x8C76 entre 2
+C 0x8C78 entre 2
+C 0x8C83 en que linea cae
+C 0x8C86 entre 4
+C 0x8C96 el dibujo del de la izquierda
+C 0x8C9A un arbusto
+C 0x8C9D el color de los arbustos
+C 0x8CA0 el color del cartel
+C 0x8CA3 a la izquierda, una flecha
+C 0x8CA6 se acerca una curva?
+C 0x8CAA una flecha
+C 0x8CAD el color de las flechas
+C 0x8CB0 el color del cartel
+L 0x8CB6 horizonte_2_derecha tambien inclinado
+C 0x8CB7 lo guarda en los de repuesto
+C 0x8CBB entre 4
+C 0x8CBF su fila, segun la columna
+C 0x8CC3 si hay montana, ciudad o nube
+C 0x8CC6 una nube
+L 0x8CCD horizonte_2_derecha_p1
+C 0x8CD1 y lo recupera
+C 0x8CD2 con el truco de los 32 puntos
+C 0x8CD5 entre 2
+C 0x8CDD su sitio de verdad
+L 0x8CDF horizonte_2_derecha_p2
+C 0x8CE4 el color del horizonte
+C 0x8CE7 su color, y el bit
+C 0x8CEE 32 bytes
+C 0x8CF1 si hay montana, ciudad o nube
+C 0x8CF4 una montana?
+L 0x8D02 horizonte_2_derecha_p3
+C 0x8D02 la montana, inclinada
+L 0x8D08 aceite_2_derecha girado
+C 0x8D08 a que distancia esta en la pantalla
+C 0x8D11 por 2
+C 0x8D15 el borde de la pista
+C 0x8D28 entre 2
+C 0x8D2A entre 2
+C 0x8D2B entre 2
+C 0x8D2D entre 2
+C 0x8D3B entre 4
+L 0x8D52 rival_2_derecha girado
+C 0x8D52 B, el tamano; C, la linea
+C 0x8D57 sus cuatro sprites
+C 0x8D5B por 2
+C 0x8D5F el borde de la pista
+C 0x8D72 entre 2
+C 0x8D74 entre 2
+C 0x8D75 entre 2
+C 0x8D77 entre 2
+C 0x8D7B sus cuatro sprites
+C 0x8D7E sus cuatro sprites
+C 0x8D85 entre 4
+C 0x8D92 sus cuatro sprites
+C 0x8D9B de hasta ocho sprites, segun lo cerca
+L 0x8D9E gira_1_derecha los dos bordes, un octavo
+C 0x8DA0 donde queda girado
+C 0x8DA3 desde la linea de mas cerca
+C 0x8DA6 el borde izquierdo
+C 0x8DA9 linea a linea
+C 0x8DAE donde queda girado
+C 0x8DB4 y el derecho
+L 0x8DB7 gira_un_borde_1_derecha linea a linea
+C 0x8DB7 el borde derecho de la pista en cada linea
+C 0x8DB9 el borde derecho de la pista en cada linea
+C 0x8DBE un octavo del desvio
+C 0x8DC0 entre 2
+C 0x8DC1 entre 2
+C 0x8DC3 entre 2
+C 0x8DC4 entre 2
+C 0x8DC6 entre 2
+C 0x8DD0 por 2
+C 0x8DDA entre 8
+C 0x8DEC 64 lineas
+C 0x8DEE linea a linea
+L 0x8DF2 gira_un_borde_1_derecha_p1
+C 0x8DF5 fuera: 64 lineas
+C 0x8DF7 linea a linea
+L 0x8DFB dibuja_1_derecha la carretera, inclinada
+C 0x8DFB donde se monta la carretera
+C 0x8DFE las cuatro primeras filas, por trozos
+L 0x8E00 dibuja_1_derecha_p1
+C 0x8E00 donde se monta la carretera
+C 0x8E05 donde se monta la carretera
+L 0x8E08 dibuja_1_derecha_p2
+C 0x8E08 donde se monta la carretera
+C 0x8E0D donde se monta la carretera
+C 0x8E10 donde se monta la carretera
+C 0x8E11 donde se monta la carretera
+C 0x8E17 2008 bytes
+C 0x8E19 al acabar, el otro borde
+C 0x8E1D donde se monta la carretera
+C 0x8E21 un borde, ya girado
+L 0x8E27 dibuja_1_derecha_p3
+C 0x8E27 un borde, ya girado
+C 0x8E29 un borde, ya girado
+C 0x8E2B desde el centro
+C 0x8E2F fuera?
+C 0x8E3E en que punto del caracter
+C 0x8E40 media linea de ese
+L 0x8E46 dibuja_1_derecha_p4
+C 0x8E47 que caracter
+C 0x8E4A la columna
+C 0x8E4D el trozo del borde
+L 0x8E5A dibuja_1_derecha_p5
+C 0x8E5D los de al lado, vacios
+L 0x8E62 dibuja_1_derecha_p6
+C 0x8E65 un caracter mas a la izquierda
+L 0x8E6B dibuja_1_derecha_p7
+C 0x8E6D cada ocho, una fila mas
+L 0x8E7B dibuja_1_derecha_p8
+C 0x8E7C fuera de la pantalla
+L 0x8E82 dibuja_1_derecha_el_otro_borde lo mismo
+C 0x8E82 donde se monta la carretera
+C 0x8E86 el otro borde, ya girado
+L 0x8E8C dibuja_1_derecha_el_otro_borde_p1
+C 0x8E8C el otro borde, ya girado
+C 0x8E8E el otro borde, ya girado
+C 0x8E90 desde el centro
+C 0x8E94 fuera?
+C 0x8EA3 en que punto del caracter
+C 0x8EA5 media linea de ese
+C 0x8EAA la vecina de arriba
+C 0x8EAC que caracter
+L 0x8EAE dibuja_1_derecha_el_otro_borde_p2
+C 0x8EB2 lo que queda fuera del camino, borrado
+L 0x8EBB dibuja_1_derecha_el_otro_borde_p3
+C 0x8EBC y los caracteres hasta el final, vacios
+L 0x8EC2 dibuja_1_derecha_el_otro_borde_p4
+L 0x8EC3 dibuja_1_derecha_el_otro_borde_p5
+C 0x8EC6 un caracter mas a la izquierda
+L 0x8ECC dibuja_1_derecha_el_otro_borde_p6
+C 0x8ECE cada ocho, una fila mas
+L 0x8EDC dibuja_1_derecha_el_otro_borde_p7
+L 0x8EE3 manda_1_derecha solo lo que se ve
+C 0x8EE3 donde se monta la carretera
+C 0x8EE9 ocho caracteres
+C 0x8EEF donde se monta la carretera
+C 0x8EF5 dieciseis
+C 0x8EFB donde se monta la carretera
+L 0x8F07 colores_1_derecha el horizonte y la pista, en diagonal
+C 0x8F0C la pista contra la hierba
+C 0x8F10 el color del caracter 223, linea 0
+L 0x8F13 colores_1_derecha_p1
+C 0x8F18 el caracter siguiente
+C 0x8F31 el cielo
+L 0x8F37 colores_1_derecha_p2
+C 0x8F3C el caracter siguiente
+C 0x8F44 una linea mas abajo
+L 0x8F4F endereza_1_derecha los colores, a los de la recta
+C 0x8F4F el cielo
+C 0x8F53 57 lineas
+C 0x8F56 el color del caracter 216, linea 7
+C 0x8F5D 121 lineas
+C 0x8F60 el color del caracter 240, linea 7
+C 0x8F69 el color de la pista contra la hierba
+L 0x8F72 endereza_1_derecha_p1
+C 0x8F87 una linea mas abajo
+L 0x8F92 cartel_1_derecha como en recto, pero girado
+C 0x8F92 B, el tamano; C, la linea
+C 0x8F9B por 2
+C 0x8F9C lo guarda en los de repuesto
+C 0x8FA0 y lo recupera
+C 0x8FB1 entre 2
+C 0x8FB3 entre 2
+C 0x8FB4 entre 2
+C 0x8FB6 entre 2
+C 0x8FB7 entre 2
+C 0x8FB9 entre 2
+C 0x8FC4 en que linea cae
+C 0x8FC7 entre 8
+C 0x8FD9 el dibujo del de la derecha
+C 0x8FDD un arbusto
+C 0x8FE0 el color de los arbustos
+C 0x8FE3 el color del cartel
+C 0x8FE6 a la derecha, una flecha
+C 0x8FE9 se acerca una curva?
+C 0x8FED una flecha
+C 0x8FF0 el color de las flechas
+C 0x8FF3 el color del cartel
+L 0x8FF6 cartel_1_derecha_p1
+C 0x8FF7 en que linea cae
+L 0x9003 cartel_1_derecha_p2
+L 0x900B cartel_1_derecha_p3
+L 0x9015 cartel_1_derecha_p4
+C 0x9015 lo guarda en los de repuesto
+C 0x9026 entre 2
+C 0x9028 entre 2
+C 0x9029 entre 2
+C 0x902B entre 2
+C 0x902C entre 2
+C 0x902E entre 2
+C 0x9039 en que linea cae
+C 0x903C entre 8
+C 0x904E el dibujo del de la izquierda
+C 0x9052 un arbusto
+C 0x9055 el color de los arbustos
+C 0x9058 el color del cartel
+C 0x905B a la izquierda, una flecha
+C 0x905E se acerca una curva?
+C 0x9062 una flecha
+C 0x9065 el color de las flechas
+C 0x9068 el color del cartel
+L 0x906E horizonte_1_derecha tambien inclinado
+C 0x906F lo guarda en los de repuesto
+C 0x9073 entre 8
+C 0x9079 su fila, segun la columna
+C 0x907D si hay montana, ciudad o nube
+C 0x9080 una nube
+L 0x9087 horizonte_1_derecha_p1
+C 0x908B y lo recupera
+C 0x908C con el truco de los 32 puntos
+C 0x908F entre 2
+C 0x9097 su sitio de verdad
+L 0x9099 horizonte_1_derecha_p2
+C 0x909E el color del horizonte
+C 0x90A1 su color, y el bit
+C 0x90A8 32 bytes
+C 0x90AB si hay montana, ciudad o nube
+C 0x90AE una montana?
+L 0x90BC horizonte_1_derecha_p3
+C 0x90BC la montana, inclinada
+L 0x90C2 aceite_1_derecha girado
+C 0x90C2 a que distancia esta en la pantalla
+C 0x90CB por 2
+C 0x90CF el borde de la pista
+C 0x90E2 entre 2
+C 0x90E4 entre 2
+C 0x90E5 entre 2
+C 0x90E7 entre 2
+C 0x90E8 entre 2
+C 0x90EA entre 2
+C 0x90F8 entre 8
+L 0x9111 rival_1_derecha girado
+C 0x9111 B, el tamano; C, la linea
+C 0x9116 sus cuatro sprites
+C 0x911A por 2
+C 0x911E el borde de la pista
+C 0x9131 entre 2
+C 0x9133 entre 2
+C 0x9134 entre 2
+C 0x9136 entre 2
+C 0x9137 entre 2
+C 0x9139 entre 2
+C 0x913D sus cuatro sprites
+C 0x9140 sus cuatro sprites
+C 0x9147 entre 8
+C 0x9156 sus cuatro sprites
+C 0x915F de hasta ocho sprites, segun lo cerca
